@@ -1,0 +1,28 @@
+Work ID,Historian ID,Scholar ID,Scholar,PhD Institution,Advisor,Other scholars in the committee/acknowledgements,MA Institution,MA Advisor
+1; 2,1,1,Adnan Baycar,Istanbul University,Kemal Beydilli,Mücteba İlgürel,NA,NA
+3,2,2,Ethan Menchinger,University of Michigan Ann Arbor,Gottfried Hagen,Virginia Aksan; Selim Kuru; Robert Dankoff,NA,NA
+4,3,3,Muharrem Saffet Çalışkan,Marmara University,Mustafa Çetin Varlık,Mücteba İlgürel; Abdurrahman Sağırlı; Erhan Afyoncu; Recep Ahıskalı; Muzaffer Doğan; Fikret Sarıcaoğlu,NA,Bekir Kütükoğlu(?)
+7,5,4,Seydi Vakkas Toprak,Istanbul University,Mehmet Ali Beyhan,Mahir Aydın; Mehmet Canatar; Mehmet Yavuz; Süleyman Kızıltoprak; Metin Ünver,NA,NA
+6,4,5,Erhan Afyoncu,Marmara University,Yusuf Halaçoğlu,Abdülkadir Özcan; Kemal Beydilli,Marmara University,Yusuf Halaçoğlu
+8; 9,6; 7,6,Abdülkadir Özcan,Istanbul University,,,,
+10,8,7,Ahmet Özcan,Hacettepe University,NA,Ali Birinci; Sıddık Çalık; Orhan Avcı ,Kırıkkale University,Ali İbrahim Savaş
+11; 23,9; NA,8,Nazire Karaçay Türkal,Marmara University,Necdet Öztürk,Nihat Öztoprak; Muzaffer Doğan; Abdülkadir Özcan; Erhan Afyoncu; Kemal Çiçek,Black Sea Technical University,Mehmet Tezcan
+13; 26,10; 17,9,Sema Arıkan,Istanbul University,Kemal Beydilli,Ali İhsan Gencer; Mehmet İpşirli; Mehmet Ali Beyhan,Istanbul University,Kemal Beydilli
+14,11,10,Nevzat Sağlam,Marmara University,Ziya Yılmazer,Ziya Kazıcı; Ahmet Turan Arslan; Tahsin Özcan; Erhan Afyonlu; Mücteba İlgürel; Hüseyin Sarıkaya; Fikret Sarıcaoğlu,Marmara University,NA
+15; 16,11,11,Mücteba İlgürel,Istanbul University,Münir Aktepe,Abdülkadir Özcan; Bekir Kütükoğlu; Osman Özgüdenli; Zehra Güney Gökdemir; Şehabettin Tekindağ; Orhan Şaik Gökyay,Istanbul University,NA
+17,11,12,Hüseyin Sarıkaya,Marmara University,Ziya Yılmazer,Mehmet Erdoğan; Erhan Afyoncu; Kemal Beydilli; Mahmut Ak; Mehmet Erdoğan,Marmara University,NA
+5,3,13,Hikmet Çiçek,Ataturk University,Ersin Gülsoy,Kenan İnan; Ümit Kılıç; Salih Erpolat; Ahmet Aydın; İbrahim Etem Çakır; Erhan Afyoncu,Ataturk University,NA
+19,13,14,Derya Derin,Ankara University,Abdullah Gündoğdu,Eşref Buharalı; Melek Özyetgin,Ankara University,Abdullah Gündoğdu
+20,14,15,Yılmaz Karakaya,NA,NA,NA,Istanbul University,Kemal Beydilli
+21,NA,16,Öner Aladağ,NA,NA,Mustafa Özdemir; Akın Bingöl ,Kafkas University,Jülide Akyüz Orat
+22,NA,17,Süleyman Göksu,,,Mücteba İlgürel; İdris Bostan,Marmara University,İdris Bostan
+24,15,18,Yücel Özkaya,Ankara University,NA,İbrahim Olgun,Ankara University,NA
+25,16,19,Filiz Özdemir,NA,NA,Melek Öksüz; Rahmi Çiçek; Necmettin Alkan,Black Sea Technical University,Mehmet Alaaddin Yalçınkaya
+27; 31,17; 11,20,Abdullah Uçman,Istanbul University,Mehmet Kaplan,Urban Rusnak; Ali Birinci; Mehmet Kaplan; Sema Arıkan; Kemal Beydilli,Istanbul University,Mehmet Kaplan
+28,18,21,Nevcan Nur Pala,,,Hasan Basri Karadeniz; Emine Dingeç,Dumlupinar University,Bayram Nazır
+29,19,22,İbrahim Gültekin,Gazi University,Ahmet Mermer,Ali Fuat Bilkan; Fatma Sabiha Kutlar Oğuz; İbrahim Dilek,Hoca Ahmed Yesevi University,
+30,20,23,Mustafa Gündoğdu,,,Turgut Subaşı; Bayram Akkaya; Mahmut Karapınar; Yücel Öztürk,Sakarya University,Hüdai Şentürk
+32,21,24,İsmail Otar,,,,,
+12,9,25,Mehmet Topal,Marmara University,Mücteba İlgürel,M. Çetin Varlık; Necdet Öztürk; Abdülkadir Özcan; Sema Uğurcan; Fikret Sarıcaoğlu,Istanbul University,
+,,26,Mehmet İpşirli,,,,,
+,,27,Şevki Nezihi Aykut,,,,,
