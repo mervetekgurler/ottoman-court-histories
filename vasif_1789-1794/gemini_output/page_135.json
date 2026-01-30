@@ -1,0 +1,11 @@
+{
+  "page": 135,
+  "raw_response": "```json\n{\n  \"page\": 135,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"mekmen-i ʻademden sâha-i vücûda îsâl ve her birine birer hâssa-i kudsiyye iʻtâ vü iczâl edüp, serserî-geşt-i vâdî-yi hayret ü dalâleti vesâyit-i hükm-i revâbıt-ı Nebeviyye'leriyle mehaccetü'l-hakk-ı hidâyete daʻvet ve sebk-ı rahmet ü nakmet ile bir fırkayı nâyil-i dest-mâye-i saʻâdet ve fırka-i uhrâyı girîve-gerd-i bâdiye-i şekāvet etmişdir. Li'l-müverrih:\\n\\nEnbiyâ reh-güzîn insânend,\\nHâdiyân-ı tarîk-ı îmânend,\\nÂn ki, dâred muhabbet-i îşân,\\nTekye-zed ber-kusûr-ı bâğ-ı cinân\\n\\nve ber-medlûl-i \\\"Tilke'r-rusülu feddalnâ baʻzahüm ʻalâ baʻzin\\\" ol Mürettib-i hudûd-ı merâtib-i vâcib ü farz ve ol Bâlâ-nişîn-i erîke-i \\\"Züviyet liye'l-arz\\\" yaʻnî haber-i mübtedâ-yı evvel-i \\\"Evvelü mâ-halakallahü rûhî\\\", zarf-ı müstekarr-ı ferîde-i \\\"Ve mâ erselnâ min-kablike illâ ricâlen Nûhî\\\", şîrîn-beyân-ı \\\"Kitâb-ı lâ-reyb\\\", tûtî-zebân-ı\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5310,
+    "thought_tokens": null,
+    "output_tokens": 465,
+    "total_tokens": 5775
+  },
+  "timestamp": 1769804439.874173
+}

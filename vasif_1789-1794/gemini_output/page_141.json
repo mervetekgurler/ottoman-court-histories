@@ -1,0 +1,11 @@
+{
+  "page": 141,
+  "raw_response": "```json\n{\n  \"page\": 141,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"ihâle olunmak irâde-i katʻiyyesi rû-nümâ olmuşidi. İtmâm-ı emr-i Sefâret'le Âsitâne-i saʻâdet'e ʻavdet olundukda, Ordu-yi hümâyûn hareket etmiş bulunup, vakâʻnüvîslerin dahi seferde vücûdları de’b-i dîrîn olduğundan, bi'l-asâle Enverî Efendi'ye tekrâr ihâle olunup, çok geçmeden cülûs-i hümâyûn-ı meymenet-makrûn vukūʻ bulup, o hılâlde levha-tırâz-ı sünûh olan vekāyiʻ kalem-i ʻÂcizâne'm ile zabt olunur iken, [mısra]‘: Ahmed pârîne-râ bâz-ı hemân hâl şod. meseli üzere tekrâr hıdmet-i [5b] mezkûre ʻuhde-i liyâkatime tefvîz olunup, sefere me’mûr olmuşidim. Ordu-yi hümâyûn'da vukūʻ bulan havâdis bî-kem ü kâst, sahîh ü râst kaleme alınup, tebyîza zemân müsâʻid olmazdan mukaddem, nazm: Fülk-i dil çıkmadan kenara dahi, Rûzgâr atdı bir diyâra dahi. mefhûmu üzere sefer-ender-sefer zuhûruyla hıdmet-i mezkûreden mehcûr ve ıztırâb-ı hâl ile bî-şuʻûr olmuşidim. Ordu'da kaleme aldığım havâdis-i kevniyye ve cülûs-ı hümâyûn vukūʻunda Âsitâne'de zabt eylediğim vekāyiʻ-i yemiyye âharlara sermâye ve belki dest-mâye olup, harf-i vâhidini ʻadem-i tagyîr ile mahalleri geldikçe mücelledlerine idrâc ve huzûr-ı mevâhib-mahsûr-ı Şâhâne'ye takdîm ile nâyîl-i kerem ü ibtihâc oldular. Li'l-Müverrih: Rûz u şeb çekdiğim meşakkatler, Gayra oldu netîce-bahş-ı merâm, Nahl-ı ʻirfânı gars eden ben idim, Safha-i dehre bir nice eyyâm, Vakti geldikde bâr verdikde, Etdi âgyârı hayf-ı şîrîn-kâm.\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5310,
+    "thought_tokens": null,
+    "output_tokens": 677,
+    "total_tokens": 5987
+  },
+  "timestamp": 1769808082.9400551
+}

@@ -1,0 +1,11 @@
+{
+  "page": 142,
+  "raw_response": "```json\n{\n  \"page\": 142,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"terâneleriyle dem-sâz-ı elem ve böyle bir Şehriyâr-ı mekādir-şinâs ve dâver-i maʻârif istînâs dâme fî-ʻavni Hâlıku'n-nâs zemânında nakd-ı nâ-sere-i hüner ü maʻrifetim karîn-i revâc olmak temenniyâtıyla dest-i ber-dâşte-i dergâh-ı Vâhibü'n-niʻam iken \\\"el-Mülûkü mülhemûn\\\" fehvâsı üzere bu esnâda çâker-i Kemter'leri hakkında bahr-i zehhâr-ı merhamet-i Mülûkâne'leri mevc-engîz-i zuhûr ve Enverî Efendi'yle Edîb Efendi'nin zabt eyledikleri vekāyiʻ müceddeden kaleme alınmak ve fî-mâ-baʻd nev-be-nev ser-zede-i bürûz olan havâdisâtı [6a] nakş-pezîr-i harîr tahrîr etmek bâbında hatt-ı hümâyûn-ı mevhebet-makrûnları şeref-rîz-i sudûr ve huzûr-ı Sadrü's-südûr'da telebbüs-i hilʻat ile nâyil-i etemm-i sürûr olduğumdan gayri, hakk-ı ʻUbeydânem'de âsâr-ı merhamet ü şefkat-i Tâcdârî mahsûs olduğundan, ʻîd ber-bâlâ-yı ʻîd eyleyerek îfâ-yı me’mûriyyete şedd-i hırâm-ı ihtimâm ve cülûs-ı hümâyûna gelince mukaddemâ Enverî Efendi'nin zabt eylediği bir senelik vekāyiʻ baʻde't-tashîh mücelled-i evvele ilhâk olunmak iltizâm olunup, cülûs-ı hümâyûn ibtidâsından bu âna gelince zabt olunan vekāyiʻ-i müteferrika dahi ilâ-mâşâ’allahü Teʻâlâ \\\"el-Belâğatü mâ-raziyethü'l-ʻâmme ve kabilethü'l-hâssa\\\" taʻrîfi üzere tenâfür ü garâbetden âzâde olarak tedvîn ve tuhfe-i meclis-i hâssü'l-hâss-ı Şehriyâr-ı bâhirü't-temkîn kılınur. \\\"Ve le-ʻamrî hakīkun bi-en yüsemmâ hâze't-târîh bi-Mehâsinü'l-Âsâr ve Hakāyiku'l-Âhbâr ve eselüllâhe en yeşraha sadrî fî-telfîkı'l- kelâmi ve hüsnî beyânihî ve eʻûzü bi-hî min-zeyğîl kalemi ve tuğyânih\\\"î\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5310,
+    "thought_tokens": null,
+    "output_tokens": 793,
+    "total_tokens": 6103
+  },
+  "timestamp": 1769808120.93954
+}

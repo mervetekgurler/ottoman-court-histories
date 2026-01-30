@@ -1,0 +1,11 @@
+{
+  "page": 144,
+  "raw_response": "```json\n{\n  \"page\": 144,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"ve Kapudân-ı deryâ Cezâyirli Hasan Paşa ve Nakībüleşrâf ve sudûr-ı kirâm ve sâyir ʻulemâ-yı aʻlâm ve ricâl-i Devlet ve Ocağlu \\\"ʻAleyke ʻavnillah\\\" sedâlarını îsâl-i mele i aʻlâ ve ʻalâ-merâtibihim merâsim-i beyʻat u tehniyeyi icrâ eyledikleri hâlde mahall be-mahall top şenlikleriyle cülûs-ı meymenet-me’nûs iʻlân ü tebşîr ve emâkin-i baʻîdede bulunanların dahi bu haber-i hayr-ı dâfiʻü'z-zayr ile aʻyen-i ibtihâc ü inbisâtları takrîr olunup, vücûh-ı derâhim ü denânîr-i ism-i sâmî-yi Mülûkâne ile nakş pezîr-i hüsn-i zîynet ve ʻunvân-ı evâmir ve menâşîr-i tuğrâ-i bi-himmetâ-yı Şâhâneleri'yle sûret-yâb-ı şeref ü behcet oldu. \\\"Ceʻalallahü esâse saltanatihî müşeyyedeten bi-deʻâyimi'l-bekā’i ve'l-hulûdî ve rezeka lehü'n-nasre ve'l-fethe bî-câhi men-lehü'l-makāmü'l-mahmûd.\\\" Lil-Müverrih: \\n\\nŞeh Selîm bin Mustafâ Hân'a,\\nTâc ü tahtı ede Hüdâ mesʻûd,\\nSâye-i ʻadl ü dâdını etsün,\\nTâ ebed-i fark-ı ʻâleme memdûd,\\nOla ʻasrında aʻyen-i nâsa,\\nEser-i hayrı gûn-be-gûn meşhûd.\\n\\nBöyle hengâm-ı sürûr-encâmda kurâza-i [7a] karîz ü şiʻr-i ehl-i maʻrifet, mihek-zede-i iştihâr u rağbet olup, karîb ü baʻîdde kayin-i şuʻarâ vü üdebâ kasâyid ü tevârîh inşâdıyla tertîb-i mukaddimât-ı medh ü senâ ve herkes derece-i mâhiyyet ü liyâkatini izhâr u ibdâ edüp, haysiyyet ü istihkāklarına göre taraf-ı müstecmiʻü'ş-şeref i Mülûkâne'den nâyil oldukları sılât ü ʻatâyâ ile ceyb ü dâmenlerin imlâ eylediler.\"\n    },\n    {\n      \"subheading\": \"Hayrî Efendi merhûmun zebân-âver-i beyân olduğu târîhdir: Nazım:\",\n      \"body\": \"Bende-i dîrîne-i Hayrî, Re’îs-i Devlet'i,\\nBezl-i mechûd eyledi târîh inşâd etmede,\\nGeldi bâ-ilhâm-ı Hakk târîhine imdâd-ı gayb,\\nSaltanat mesʻûd ola Sultân Selîm-i esʻade.\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5310,
+    "thought_tokens": null,
+    "output_tokens": 862,
+    "total_tokens": 6172
+  },
+  "timestamp": 1769808197.439938
+}

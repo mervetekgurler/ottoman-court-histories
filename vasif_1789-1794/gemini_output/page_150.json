@@ -1,0 +1,11 @@
+{
+  "page": 150,
+  "raw_response": "```json\n{\n  \"page\": 150,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"melekiyyetü's-simâtlarında mevdûʻ olan tevâzuʻ-ı Mülûkâne'yi izhâr ve tenâvül-i şerbet ʻakabinde mukābeleten iltizâm-ı mefhûm-ı şerbet-dînâr buyurup, kâseyi lebrîz-i zer-nâb ve baʻdehû tahrîk-i rikâb-ı müstetâb eyledi. Sultân Mehmed Câmiʻ Şerîfi'ne pertev-bahş-ı vusûl ve kānûn üzere tevsen-i çâpuk-hirâmdan nüzûl ve türbe-i muʻattara-i cedd-i emcedlerin ziyâret ve yine süvâr-semend-i ikbâl ü übehhet olarak türbe-i şerîfe-i hazret-i Hâlid'e vâsıl ve emr-i ziyâret hâsıl oldukda bekā-yı câh ü Saltanat ve âsâyîş-i mülk ü millet ve nusrat-ı ʻasâkir-i İslâm ve kahr-ı aʻdâ-yı li‘âm zımnında Şeyhulislâm-ı vakt sânehullâhu ʻani'l-makt dest-güşâ-yı duʻâ ve baʻdehû taklîd-i seyf hıdmetini edâ \\\"Ve şükren li-hazihî'n-niʻam\\\" zebh-i karâbîn ve defʻ-i zarûret-i fukarâ vü mesâkîn kılındıkdan sonra, [10a] alay erbâbına icâzet ve Hudâvend-i pür-şefekat dahi bahran Serây-ı hümâyûn'a ʻavdet eylediler.\"\n    },\n    {\n      \"subheading\": \"İhsân-ı pâye-i Sadr-ı Rumeli be-Hamîdî-zâde\",\n      \"body\": \"Anadolu pâyesi olan Hamîdî-zâde Mustafa Efendi'nin ʻilm ü fazlı bâhir ve ʻiffet ü diyâneti \\\"Ke'ş-şemsi fi'l-hevâcir\\\" celî vü zâhir olmakdan nâşî, bu esnâda hadîkatü'l-mecd iʻtibârı sîrâb-ı sehâb-ı iltifât-ı hazret-i Tâc-dârî olup, Receb-i şerîf'in yirmi beşinci günü târîhiyle Rumeli Sadâreti pâyesi müşârun ileyhe sezâ-vâr görüldü.\"\n    },\n    {\n      \"subheading\": \"ʻAzl-i Çavuş-başı\",\n      \"body\": \"Şehsüvâr-zâde Hamdullâh Bey'in bir müddetden berü hâli dîger-gûn ve ʻadem-i îrâd ile giriftâr-ı ser-pençe-i ashâb-ı düyûn olduğu maʻlûm-ı Şehriyâr-ı rubʻ-meskûn\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5310,
+    "thought_tokens": null,
+    "output_tokens": 792,
+    "total_tokens": 6102
+  },
+  "timestamp": 1769808431.2863941
+}

@@ -1,0 +1,11 @@
+{
+  "page": 138,
+  "raw_response": "```json\n{\n  \"page\": 138,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"makāmında olur. Bî-rükn olan esâs zâyiʻ olduğu gibi, rükn-i bî-esâs dahi harâb olur. Lâ-cerem hikmet-i İlâhiyye [3b] bunu iktizâ eyledi ki, kavâʻid-i dîn-i enbiyâ ile mümehhed ve deʻâyim-i devlet-i mülûk, sütûde-i sülûk-i İslâm'la mü’ekked olup, merâsim-i müzâheret-i devlet ile umûr, dîn-i karîn-i istimrâr ve evzâʻ-ı devlet, meyâmin-i kavânîn-i dîn ile istikrâr bulup, hukūk-ı merkez-i asliyyesinde karâr eyleye ve-li-hâzâ cemmâze-i mahmil-i Saltanat, sevk-i sâr-bân-ı nüdâvilühâ ile gâh-ı dergâh-ı hulefâ vü selâtîn, nasafet-karîn-i şerîfü'l-usûle müsûl ile menâfiʻ-i ʻadl ü dâdı dârü'l-emân-ı mülk-i cihâna celb ü derc ve gâh-ı hayme-gâh-ı havâkīn-i cevr-âyîn-i Etrâk u Moğol'a inâha ile basît-i gabrâ, kesb-i sûret-i herc ü merc etmişidi. Ancak \\\"Ve emmâ ez-zebedü fe-îdhebü cüfâ’en\\\" medlûlü üzere müddet-i yesîrede rûznâmçe-i devlet-i sûrîleri \\\"Ke-tayyi's-sicilli li'l-kütübi\\\" matvî olup, dîn-i mübînin te’yîdini irâde ile re’s-i mi’e-i sâbiʻada Hallâk-ı ʻale'l-ıtlâk devhatü'l-mecdi'l-ʻOsmânî \\\"Kāyimen ʻale's-sâk\\\" zîynet-bahş-ı bostân-serây-ı âfâk edüp, \\\"Ve emmâ mâ-yenfeuʻ'n-nâse fe-yemküsü fî'l-arz\\\" nass-ı şerîfi üzere vâhiden-baʻde-vâhidin ol Şehriyârân-ı kesîrü'l-mehâmid erâ’ik-nişîn-i Saltanat-ı ʻuzmâ olup, me’âsir ü mefâhirleri münteşir-i çâr-cihet-i rûzgâr ve vekāyiʻ ü melâhimleri maʻlûm-ı kātınân-ı her-diyâr olduğundan gayri, her biri şümûl-ı ʻinâyeti-i İlâhiyye ile mevsûf ve meziyyet-i ʻakl ü hikmetle maʻrûf olup, Siyâset-i Fâzıla ile memleketleri maʻmûr ve ikāme-i hudûd-ı İlâhiyye ile ʻibâd-ı zaʻîfetü'l-eyâdı bahr-i nevâl vü ʻâtıfete [4a] mağmûr eylediler. \\\"Ceʻallallâhu aʻmâlehüm mebrûrahû ve mesâʻiyehûm meşkûrahû.\\\"\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5310,
+    "thought_tokens": null,
+    "output_tokens": 883,
+    "total_tokens": 6193
+  },
+  "timestamp": 1769804556.204473
+}
