@@ -1,0 +1,11 @@
+{
+  "page": 153,
+  "raw_response": "```json\n{\n  \"page\": 153,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"esnâda necm-i ikbâli hâbıt ve kevkeb-i bahtı sâkıt olup, ʻazl-i mücerred ile tenkîb ve sâbıkā Şehremîni olan Seyyid Mehmed Efendi Vekâlet-i Muhâsebe-i Anadolu ile tatyîb olundu. Maʻzûl-ı mûmâ ileyhin umûr-ı gayr-i me’mûresinde tecânüf ü tebâʻüd üzere hareketi hakkında vukūʻu muhtemel ü muhayyel olan baʻzı mehlekeden reh-yâb-ı selâmet olmasının sebeb ü ʻilleti oldu. Rahimallâhu emrü ve a‘rafe gadrehû ve lem ya‘tedde tavrahû. Hattâ bu hâlet mûmâ ileyhe medâr-ı teveccüh-i veliyy-i Devlet olup, bir müddet mürûrunda mübâyaʻât mübâşirlerine nâzır-ı müstakill nasb olunup, izhâr-ı mâye-i sadâkat ve sedd-i ebvâb-ı hıyânet [11b] eder iken hulûl-i ecel-i mevʻûdiyle fevt ve lebbeyk-zen-i nidâ-yı \\\"Küllü nefsin zâyikatü'l-mevt\\\" oldu.\"\n    },\n    {\n      \"subheading\": \"İhrâc-ı Donanma-yı hümâyûn\",\n      \"body\": \"Mevsim-i şitâ inkızâsıyla hulûl-i mevsim-i deryâ hüveydâ olduğuna binâ’en, Karadeniz'de müretteb olan Donanma-yı hümâyûn'un bir ân akdem seyr ü hareketi murâd-ı hümâyûn olmağla, işbu Şaʻbânü'l-muʻazzam'ın on dördüncü günü sefâyin-i Donanma nazar-gâh-ı Pâdişâh-ı deryâ-dilden imrâr olunup, Dolmabâhçe'de resm-i kadîm icrâsından sonra Kapudan Paşa savb-ı maksûda şirâʻ-güşâ oldu.\"\n    },\n    {\n      \"subheading\": \"İhsân-ı pâyehâ be-mevâlî-yi ʻizâm\",\n      \"body\": \"Esas-ı bünyân-ı dîn ve hüdât-ı şerʻ-i Seyyidü'l-mürselîn olan ʻulemâ-yı aʻlâm kesserahumullâhu ilâ yevmi'l-kıyâm hazerâtına birer vesîle-i cemîle ile ikrâm, şerîʻat-i mutahharaya ihtirâm kabîlinden olduğu maʻlûm-ı Şehriyâr-ı kerrûbî-makām\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5378,
+    "thought_tokens": null,
+    "output_tokens": 751,
+    "total_tokens": 6129
+  },
+  "timestamp": 1770050589.649025
+}

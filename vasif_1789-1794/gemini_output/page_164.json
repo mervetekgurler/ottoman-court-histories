@@ -1,0 +1,11 @@
+{
+  "page": 164,
+  "raw_response": "```json\n{\n  \"page\": 164,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"bir cüz’üdür. Zebân-ı kerâmet-nişân hazret-i Hilâfet-penâhî'den ʻalâ tarîkü'l-ilhâm şeref-sudûr olup, hisâb-ı cümel üzere taʻdâd olundukda, sâl-i menʻa târîh-i tâmm vakʻa olmağla, sebt-i cerîde-i vekāyiʻ-i eyyâm kılındı.\"\n    },\n    {\n      \"subheading\": \"Defʻ-i mezâlim-i kudât\",\n      \"body\": \"Esâtîn-i dîn-i kavîm ve ʻimâd-ı bünyân-ı müstakīm olan ʻulemâ-yı aʻlâmın Kitâb [18a] u Sünnet üzere beyne'n-nâs icrâ-yı ahkâm etmek ve fasl-ı da‘vâ ve defʻi belvâ ve hakkı ihkāk ve bâtılı imhâk ile meslek-i ʻadl ü insâfa sülûk etmek muktezâ-yı me’mûriyetleri iken bir zemândan berü cehele-i nâs, tagyîr-i kisve vü libâs ile tarîk-i kazâya intihâc ve cesîm arpalıklar ve niyâbetlere tevellâ ile defʻ-i gāyile-i fâka vü ihtiyâc eylediklerinden gayri, senede birkaç def‘a fukarâya tevzî‘ olunan sâlyânenin \\\"Defter akçesi\\\" nâmıyla sülüsânını istihlâs ve sâyir mahsûlât-ı fukarâyı birer nevʻ şebîke ile iktinâs etmeleriyle, memâlik-i Pâdişâhî âşiyâne-i bûm u gurâb ve ahvâl-i reʻâyâ harâb-ender-harâb olduğu maʻlûm-ı Şehriyâr-ı ʻadâlet-meʼâb oldukda, o makūlelerin evvel emirde \\\"Eteʼmürûne'n-nâse bi'l-birri ve tensevne enfüseküm\\\" delîl-i katʻîsi ile ilzâm u ifhâmlarına intihâz ve safahât-i tabiʻât-ı sâbıkaları şimdilik rakam-zede-i ʻafv u igmâz kılınup, fî-mâ-baʻd kadılık olan mahallere mâ-dâme ʻözr-i şerʻîsi olmaya, mansıb sâhibi bi'n-nefs ʻazîmet ile ber-vech-i iʻtidâl hareket ve fukarayı sıyânet ve her hâlde sâlik-i meslek-i kanâʻat olmak ve arpalık ashâbı dahi müteşerriʻ ü perhîz-kâr ve müteverriʻ u dîndâr kimesneleri arpalıklarına gönderüp, mahsûlun humusunu Nâib'e iʻtâ ve kusûriyle iktifâ ve nüvvâb u kudât bu tenbîhâtı semʻ-i kabûl ile ısgā etmeyüp, kemâ-kân evzâʻ-ı sâlifelerinde pâ-ber-câ-yı taʻannüd olurlar ise, cerîde-i kudâtdan mahkûkü'l-ism olmak ʻukūbetine ʻadem-i kanâʻatle\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5378,
+    "thought_tokens": null,
+    "output_tokens": 890,
+    "total_tokens": 6268
+  },
+  "timestamp": 1770051013.195364
+}

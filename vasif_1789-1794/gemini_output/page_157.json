@@ -1,0 +1,11 @@
+{
+  "page": 157,
+  "raw_response": "```json\n{\n  \"page\": 157,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"i Ramazân'da Kapu arasında cezâsı tertîb ve birâderi tufeylî sûretinde dâyirelerinde mukīm olduğu maʻlûm olduğundan, bir müddet [14a] habs ile te’dîb ve baʻdehû hakkında ʻafv-ı Pâdişâhî, tesvîg ü takrîb ve emvâl ü nukūd ve sâyir tuhaf u mevcûdları mîrîye zabt olunup, Tersâne Emâneti hemân ol rûz-ı hevelnâkda sâbıkā Büyük Tezkireci Vekîli olan ʻÖmer Sâhib Efendi'ye tevcîh olundu. Nazîf Efendi'nin bâ vücûd-ı kudret ü miknet, vücûh-ı birr u hayra dâyir bir eseri olmayup, pederi Selîm Ağa'nın yine Üsküdar'da bir kitâb-hâne vü mektebi olup, fukarâya baʻzan tasadduk meşrebi idi.\"\n    },\n    {\n      \"subheading\": \"Tezyîl\",\n      \"body\": \"Cezâyirli Hasan Paşa bu vakʻayı Ordu'ya tahrîr eder iken sâdıku'l-kavl bir şahıs zikrolunan tahrîrâtı görüp, me’âlinde itmâmı irâde buyurulan cedîd sefînenin bir ân akdem deryâya indirilmesi matlûb-ı Hümâyûn olup, Tersâne Emîni'ne birkaç defʻa tenbîh olunmuşiken ʻameleye ücret vermemek taksîriyle sefînenin karîbü'l-ʻahde tekmîl inşâsı mümkin olmayup, emedd-i baʻîde mevkūf olduğun şevketlü Pâdişâhımız idrâk buyurup, hemân Tersâne'ye teşrîf ve taht-ı hümâyûn olan sefîneye\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5378,
+    "thought_tokens": null,
+    "output_tokens": 528,
+    "total_tokens": 5906
+  },
+  "timestamp": 1770050737.895285
+}

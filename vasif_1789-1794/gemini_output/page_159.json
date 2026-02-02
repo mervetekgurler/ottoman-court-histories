@@ -1,0 +1,11 @@
+{
+  "page": 159,
+  "raw_response": "```json\n{\n  \"page\": 159,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"erşedi umûrihim.\\\" Hâsılı kesret-i meşveret, mûcib-i tahsîn-i imâret olup, müsteşîr olan mülûk, ekser ahyânda hatâdan sâlim olageldikleri bedîhîdir. Fikr ü tedbîrsiz umûra tesaddî edenler baʻzan matlûblarına zafer-yâb olurlar ise dahi, izhâr-ı ibtihâc ü iftihâr câyiz olmayup, şu sebebden ki kazâyâ-yı cüz’iyye-i ittifâkiyye ki, tâlîsinin mukaddem üzerine terettübü ʻalâka-i mûcibe ile olmaya, ve bir kıyâs ki netîce-i iltizâmı mülâzeme-i ʻakliyye-i külliye ile olmaya, ol kıyâs ashâb-ı fikr katında müntic ‘add olmayup, netîcesine netîce denmez. İmdî mâlik-i hall ü ʻakd-i ümmete bel-mutlakā erbâb-ı maslahata vâcibdir ki her emirde ehliyyeti zâhir olanlar ile müşâvere ve her kimin re’yinde istikāmet ü reşâd mahsûs ise ana tâbiʻ olup, sahib-i re’yin zillet ü rifʻatine nâzır olmayup, mücerred kavline nâzır eyleye... Bu mukaddime-i [15a] müselleme Şehriyâr-ı gerdûn-vakār'ın sübût-yâfte-i sahîfe-i idrâkleri olmakdan nâşî ricâlinin tedbîr-i hasenelerini ihtibâr ve umûr-ı mülkiyyede her birinin mişvârını tahkīk içün huzûr-ı hümâyûnlarında meşveret ihtiyâr buyurup, işbu Şaʻbânü'l muʻazzam'ın yigirminci günü Şeyhulislâm ve Kayim-makām ve sudûr u ricâl-i Devlet ve karîben Ordu-yi hümâyûn'dan vürûd eden Kapucular Kethudâsı Şemseddîn Bey ve birâderi ʻAbdurrahmân Bey ve Nuʻmân Bey ve Râtib Efendi doğru Serây-ı hümâyûn'a varup, \\\"Revân Odası\\\" demekle maʻrûf kasırda bi-ecmaʻihim kemer-beste i kıyâm ve Re’îsülküttâb Efendi ve Çavuş-başı Ağa'dan gayrilere sudûr-ı ruhsat-ı Şâhâne ile emr-i kuʻûd-ı ifhâm olunup, ʻalâ-merâtibihim zânû-zede-i hayâlât ü efkâr ve herkes zihninde bir nevʻ tedbîr ihzârıyla muntazır-ı ruhsat-ı güftâr oldukları hâlde, taraf-ı Şehriyârî'den, Re’îs Efendi'ye tahrîk-i ebru-yı işâret ve ol dahi defʻ-i mezâlim\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5378,
+    "thought_tokens": null,
+    "output_tokens": 810,
+    "total_tokens": 6188
+  },
+  "timestamp": 1770050815.0590332
+}

@@ -1,0 +1,11 @@
+{
+  "page": 155,
+  "raw_response": "```json\n{\n  \"page\": 155,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"tavr-ı nedâmet-gavrı olanlar ürcûha-i müzeyyenesine kadem-nihâde-i tesâʻud olarak havf ü haşyet-i Kahhâr-ı Müntakim'i kulûb-ı kāsiyelerinden ihrâc ve celb-i mâl ve ʻadem-i teşhîs-i harâm u helâl ve ihtisâs-ı menâfiʻ ü fevâyid ve inhisâr-ı merâfık u ʻavâîd ile tahsîl-i meslek-i istidrâc edüp, bu sebeple leyl ü nehâr müstelizzât-ı dünyeviyye ve müştehiyyât-ı kevniyyeye inhimâk u iştigāl ve gûn-be-gûn hevâcis-i nefsâniyye ve revâcis-i şeytâniyye ile fikr ü hayâl emr-i muhâl eyledikleriyçün dâyimâ dûr-bâş-ı takrîʻât-ı İlâhiyye ile mahzûl ve haklarında şemşîr-i kazâ-te’sîr-i siyâset meslûl olageldiği hezâr-bâr tecribet-güzâr-ı erbâb-ı basâyir u ʻukūldur. Nazm:\\n\\nSezâ-yı tîg olur haddin tecâvüz eyleyen mûlar,\\nÂnçün tîgden vârestedir müjgân ü ebrûlar.\\n\\nBinâ’en-ʻalâ-zâlik Tersâne Emîni Selîm Ağa ʻan-asl Re’îs-i esbak Tavukçu-başı damadı el-Hâc Mustafa Efendi'nin diyâr-ı İrân'dan istirkāk olunmuş ʻabd-ı müşterâsı olup, sâbıka-i hıdmetine nazaran merkūmu iʻtâk ve yine [13a] dâyiresinde hem-cinsi bir kenîzine irfâk edüp, bir müddetden sonra Hazînedârı Bekir Efendi ki, baʻde-zemân vezârete nâyil olmuşdur, merkūmu istishâb ve Darb-hâne Emâneti'nde maʻdenlere irsâl ile kâm-yâb edüp, vezâreti hâlinde dahi bi'l-maʻiyye Mısır ve Haleb'e ʻazîmet ve Vezîr-i müşârun ileyhin vefâtı ʻakabinde Âsitâne'ye ʻavdet ve Karatova ve sâyir iltizâmât ile muştagill ve bu aralıkda Sârım Paşa dâyiresine dâhil olup, mukaddemki sefer evâyilinde Edirne Serâyı taʻmîrine me’mûr ve hırs u tamaʻa dâir harekâtından Hüdâvendigâr-ı esbak, cennet-mekân, huld-âşiyân Sultân Mustafâ Han hazretleri ^ab-nâk olup, katlini emretmiş iken tavassut-ı şefaʻât ile o mehlekeden tahlîs-i nefs edüp, Hotin Defterdârlığı'yla sûret-i zâhirde mağdûr olmuşiken mahall-i mezkûrda dahi celb-i mâl ve tasarruf-ı ʻakl-ı pür-mekr ü ihtiyâl ile katî çok nükūd istihsâl edüp, Ordu, Şumnu'da iken Başbâkī-kulluğu ile ihrâz-ı şân ve Kapucu-başılık ile kâm-rân ve Hüdâvendigâr-ı sâbık hazretlerine cihet-i maʻlûme ile intisâb etmiş\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5378,
+    "thought_tokens": null,
+    "output_tokens": 945,
+    "total_tokens": 6323
+  },
+  "timestamp": 1770050659.361879
+}

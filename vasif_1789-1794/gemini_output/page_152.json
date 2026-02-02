@@ -1,0 +1,11 @@
+{
+  "page": 152,
+  "raw_response": "```json\n{\n  \"page\": 152,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"Pâdişâhların irâde-i kātıʻalarına şerʻî vü kānûnî mevâniʻ terettüb etmeksizin redd ile cevâb-dâde olmak, kazâ vü kader ile mücâdele etmekden farkı olmadığını îrâd etmişiken, kâr-ger olmadığını baʻzı mevsûku'l-kelim kimseler ihbâr etmişleridi. el Umûru merhûnetün bi-evkātihâ mâ-sadakı üzere zarûriyyât-ı vakt iltizâm olunarak bir müddet dahi ikāmetleri karâr-gîr olup, bu esnâda Şehriyâr-ı ʻadâlet-âsâr, mânend-i şems-i tâb-dâr, evreng-i Hilâfet'e neşr-i envâr buyurduklarında, müşârun ileyhin seng-i gadr ile münkesirü'l-hâtır olduğunu tahkīk buyurup, fi'l-hâl ʻafv u ıtlâkları bâbında Hatt-ı şerîf ısdâr buyurmuşlar iken, [11a] tekrâr emr-i şerîfi Ordu-yi hümâyûn'dan gelmek vâdîleri ihtiyâr olunup, keyfiyyet-i Ordu'ya inhâ ve bu sûret ile emr-i şerîfi istihsâl ve tarafına isrâ olunmağla mahall-i ikāmeti olan Mağnisa'dan fekk-i tınâb-ı ârâm ve evâhir-i Ramazân'da Âsitâne-i saʻâdet'e gelüp, rü’yet-i evlâd u ekārib ile şâd-kâm oldu.\"\n    },\n    {\n      \"subheading\": \"Âmeden-i Râtib Efendi ve Mîr ʻAbdurrahmân\",\n      \"body\": \"Mûmâ ileyhimânın Ordu-yi hümâyûn'dan Âsitâne-i saʻâdet'e gelmeleriyçün Kāyim-makām Paşa tarafından cânib-i Sadrıaʻzamî'ye bâ-irâde tahrîrât gönderilmişidi. Yek-dîgere müteʻâkib vâsıl-ı dergâh-ı Pâdişâh-ı vâlâ-menâkıb olduklarında ʻAbdurrahmân Beyefendi'ye Şehr-emâneti Kapucu-başılık ile tevcîh olunup, Râtib Efendi dahi Büyük Tezkîrecilik vekâletiyle işgāl ve selefi ʻÖmer Sâhib Efendi zâyik-i merâdet-i infisâl oldu.\"\n    },\n    {\n      \"subheading\": \"ʻAzl-i Arnabud Mehmed Efendi ez-Muhâsebe-i Anadolu ve nasb-ı Seyyid Mehmed Efendi be-câ-yı vey\",\n      \"body\": \"Mûmâ ileyh bir müddetden berü menâsıb-ı müntefiʻa-i Devlet-i ʻaliyye'de devr eyleyerek iktinâ-yı emvâl ve şiddet-i tekarrüb ile tanzîm-i şevârid-i ahvâl edüp, bu\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5378,
+    "thought_tokens": null,
+    "output_tokens": 828,
+    "total_tokens": 6206
+  },
+  "timestamp": 1770050551.083924
+}

@@ -1,0 +1,11 @@
+{
+  "page": 171,
+  "raw_response": "```json\n{\n  \"page\": 171,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"mefhûmunu Şeyhulislâm Efendi'ye ifâde ve Kadî'nın te’dîbini irâde buyurmalarıyla, derhâl bâ-işâret-i ʻaliyye mûmâ ileyh Burusa'ya nefy ü iclâ ve hakkında lâzıme-i te’dîb ü gûş-mâl icrâ olundu. [Mısra]ʻ: Mesâ’îbü kavmin ʻinde kavmin fevâ’īdü. mâ-sadakı üzere Muvakkatî olan ʻİzzet Bey mansıb-ı münhall ile ber-murâd ve tabîʻî kasr-ı mesâfe-i tarîke neyl ile mübtehic ü dil-şâd oldu.\"\n    },\n    {\n      \"subheading\": \"ʻAzl-i Şeyhulislâm Mehmed Kâmil Efendi ve Kāyim-makām Salih Paşa ve Müftî'l-enâm-şüden-i Esʻad-zâde Efendi ve Kāyim-makām-şüden-i Silahdâr Mustafâ Paşa\",\n      \"body\": \"Müşârun ileyhimânın vazʻ ü hareketleri muhâlif-i tabʻ-ı Pâdişâh-ı kâm-kâr ve umûr-ı lâzımeleri rüʼyetinde ‘urûz-ı veleh ve hayret ile tekâsül ü kusûrları bedîdâr olduğundan gayri, teceddüd-i nevbet-i Saltanat takrîbi ile vukūʻ-ı tebeddülât ve zuhûr-ı tegayyürât, emr-i tabîʻi olup, erkân-ı dîn ü devlet olan zevât-ı müteşahhisânın dahi birer kerre halbe-i tecribe vü ihtibârda ser-ferân-ı hüner ü mâhiyet olarak mişvârları maʻlûm olmak kānûn hükmüne muvâfık ve siyâset-i mülkiyyeye mutâbık olmağla müşârun ileyhimâ mesnedlerinden tenzîl olunup, Şeyhulislâm-ı esbak Esʻad Efendi-zâde Mehmed Şerîf Efendi ʻâlim ü dindâr ve ʻafîf-i perhîz-kâr bir vücûd-ı sütûde-âsâr olmak takrîbi ile işbu Zilka‘de'nin yigirmi yedinci günü müşârun ileyh bu defʻa dahi hilʻat-i beyzâ-yı fetvâ ile mazhar-ı nevâziş ü ikrâm ve yed-i emânetine teslîm-i zimâm-ı umûr-ı ʻulemâ-yı a‘lâm kılınup, Kāyim-makāmlık câh-ı refîʻi dahi Beykoz'da bisât-ârâ-yı ikāmet ü ârâm olan Vezîr Silahdâr Mustafa Paşa'ya tevcîh ve umûr-ı seferiyyeye tekayyüd ü ihtimâm etmek üzere tarafına tenbîh olunup, selefi şimdilik Beykoz'da\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5378,
+    "thought_tokens": null,
+    "output_tokens": 797,
+    "total_tokens": 6175
+  },
+  "timestamp": 1770051288.0813498
+}

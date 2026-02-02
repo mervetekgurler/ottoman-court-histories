@@ -1,0 +1,11 @@
+{
+  "page": 162,
+  "raw_response": "```json\n{\n  \"page\": 162,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"Sadrıaʻzâm'ın müstekarr olduğu haymeye şitâb ile irâde-i hümâyûnu irâd ve revh-i izâfî makāmında olan mühr-i hümâyûnu istirdâd eylediler. Yeniçeri Ağası olan Vezîr Hasan Paşa fermûde-i Cihân-bânî üzere mesned-i Kāyim-makāmî'ye iʻtilâ edüp, Sadr-ı sâbık'ı birkac nefer-i ittibâʻ ile Ziştovi'ye doğru tesyîr ve ihsân-ı Pâdişâhî olan emvâl ü eşyâsı dahi bilâ-te’hîr tarafına vusûl bulacağını tebşîr eyledikden sonra, Ağa-yı mûmâ ileyh matâyâ-yı istiʻcâle süvâr ve Vidin tarafına ʻinân-rîz-i ılgār olup, Vidin'e kurbiyyet husûlünde Sadr-ı cedîd'e diger hatt-ı hümâyûn şeref-resân-ı vürûd ve Ordu-yi hümâyûn'a serîʻan lühûku irâde-i Şehriyâr-ı zafer-mevʻûd olduğuna binâ’en, birkaç sâʻat mukaddem matiyye-rân-ı ʻazîmet olduğu Çavuş-başı Ağa'nın maʻlûmu oldukda, derhâl ricʻat ve Rahova kurbünde mülâkī-yi Sâhib-i devlet olup, mühr-i hümâyûnu teslîm ve sûret-i me’mûriyyetini tefhîm ʻakabinde bi'l-maʻiyye ʻazîmete karâr ve şeb-dîz-i istiʻcâle süvâr ve Rusçuğ'a karîb mahalle kudûmları erkân-ı devlete bedîdâr oldukda, îfâ-yı resm-i istikbâle kıyâm ve mukaddemce tertîb olunan Yemeklik mahallinde cüz’-i teneffüs ü ârâmdan sonra, şehr-i Ramazân-ı şerîf'in yigirmi beşinci günü Ordu-yi hümâyûn'a duhûl ü ilmâm ve uʻmûmu hilʻati ilbâsiyle ricâl-i Devlet'i mazhar-ı ikrâm-ı tâmm eylediler. Nâşid Bey'in zâde-i tabʻı olan târîh-i sadâretdir. [Beyit]: Zamîrimden bu gûne etdim istihrâc-ı [17a] târîhin, Vekîl-i Şâh-ı ʻâlem oldu ʻizzetle Hasan Paşa. Çünki Sadr-ı sâbık Yûsuf Paşa'nın Eflak ve yâhûd Vidin Serʻaskeri olması içün irâde-i hümâyûn teʻalluk edüp, ahad-ı şıkkaynin tercîhinde Sadrıaʻzam muhayyer kılınmışidi. Vidin Serʻaskerliği el-hâletü hâzihî hâlî ve kaviyyü'ş-şekîme bir vezîrin o tarafda bulunması rekîz-i zamîr-i Sadr-ı ʻâlî olup, hemân Vezîr-i müşârun ileyh o tarafa Serʻasker nasb olunup, umûr-ı Serʻaskerî'ye dâyir olan tenbîhât-ı evâmir-i ʻaliyye ile tarafına inhâ ve ber-kadem-i akdem Ziştovi'den movement ve Vidin Ordusu'na iltihâkı husûsu te’kîd ü îmâ olundu.\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5378,
+    "thought_tokens": null,
+    "output_tokens": 955,
+    "total_tokens": 6333
+  },
+  "timestamp": 1770050933.325971
+}
