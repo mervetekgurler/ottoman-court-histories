@@ -1,0 +1,11 @@
+{
+  "page": 180,
+  "raw_response": "```json\n{\n  \"page\": 180,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"Seyyid ʻAbdullah Efendi'ye ber-vech-i ilhâk tevcîh ü ihsân vesâyir menâsıb dahi erbâbına tevfîz ü erzân ve baʻzılarının dahi kîse-i emelleri hayta-i istiʻdâdlarına kıyâsen nukūd-ı meserret-endûd ile mel’ân kılındı.\"\n    },\n    {\n      \"subheading\": \"Rıhlet ü teveccüh-i Ordu-yi hümâyûn be-cânib-i Silistre\",\n      \"body\": \"Mevsim-i sayf tekarrüb ve cüyûş-ı İslâmîyye tehazzüb etmekden nâşî, kadem kadem hareket ü seyr ile âheng-i ceng ve ser-aʻdâya meydân-ı harbi teng etmek zımnındâ, Ordu-yi hümâyûn'un Ruscuk sahrâsından intihâzı karâr-gîr-i erbâb-ı reʼy ü tedbîr olmağla, işbu Şevvâlü'l-mükerrem'in yigirmi üçüncü günü Ruscuk sahrâsından fekk-i tınâb-ı ikāmet ve yevm-i hareketin beşinci günü sahrâ-yı Silistre'ye rekz-i aʻlâm-ı nusrat kılındı.\"\n    },\n    {\n      \"subheading\": \"Ahvâl-i Donanma-yi hümâyûn\",\n      \"body\": \"Kapudân-ı deryâ Giridî Vezîr Hüseyin Paşa Karadeniz Boğazı'ndan hurûc ve Hacıbey Limanı'na vülûc edüp, liman-ı mezkûrdan yârî-yi nesîm-i feth ü zafer ile refʻ-i lenger ve Pirezen Adası'nı güzergâh-ı Donanma-yi meyâmin-makarr etmekden nâşî, ahvâl-i aʻdâya vukūf içün ada-i mezkûreye âdemler irsâl edüp, karağol şeklinde aʻdâ tarafından taʻyîn olunan birkaç nefer eşkıyâ-yı Kazak kudûm-i Donanma-yi hümâyûn'da ittifâk edüp, karârı firâra tebdîl ve adada bulunan altı kıtʻa topu Donanma-yi hümâyûn'a nakl ü tahmîl eyledikden sonra, Kılburun pîşgâhında heybet-i düşmen-hırâş ile mürûr ve Avlita Limanı manzûr oldukda, deryâ cengi edenler\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5378,
+    "thought_tokens": null,
+    "output_tokens": 703,
+    "total_tokens": 6081
+  },
+  "timestamp": 1770138424.5465941
+}

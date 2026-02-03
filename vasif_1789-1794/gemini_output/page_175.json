@@ -1,0 +1,11 @@
+{
+  "page": 175,
+  "raw_response": "```json\n{\n  \"page\": 175,\n  \"events\": [\n    {\n      \"subheading\": \"Vukūʻ-ı tevcîhât der-Rikâb-ı hümâyûn\",\n      \"body\": \"İşbu Şevvâlü'l-mükerrem'in dördüncü Sebt günü Rikâb-ı hümâyûn'da tevcîhât vukū‘ bulup, kapu ricâli ibkā ve Nişâncılık ile Hakkı Beyefendi ve Defter Emâneti'yle ʻAbdülkerîm Efendi ve Rûz-nâme ile Sivasî Hasan Efendi ve Baş-muhâsebe ile Monlâ Bey hafîdî ʻAli ʻÂrif Bey kâm-revâ olup, Tersâne Çil Emîn Ağa'ya ve Matbah İbiş Ağa'ya ve Arpa Emâneti Selânikî Memiş Efendi'ye ve Anadolu Muhâsebesi bu Fakīr-i kesîrü't-taksîre, Süvârî [Muhasebeciliği] Lâle Mehmed Efendi'ye ve Haremeyn-i şerîfeyn Muhâsebesi asâleten Berber-başı ʻAli Efendi'ye, Yeniçeri Kitâbeti Kenʻân Efendi'ye ve Cizye Muhâsebeciliği asâleten Mustafâ ʻİffet Beyefendi'ye vesâyir vekâletler dahi erbâb-ı istihkāka tevcîh ü ihsân ve ilbâs-ı hilaʻ ile cümlesi memnûn u cezlân kılındı.\"\n    },\n    {\n      \"subheading\": \"Baʻzı vukūʻât der-Âsitâne\",\n      \"body\": \"Şehriyâr-ı sütûde-âsâr biniş tarîkiyle müntezihât-ı seniyyelerinden Kağıthâne'ye teşrîf buyurup, Kağıthâne fezâsında hayme-nişîn-i ikāmet ve Ordu-yi hümâyûn'a pâ-der-rikâb-ı ʻazîmet olan Binbaşı ʻArab Ağa'nın neferâtı, nazar-gâh-ı [23b] Pâdişâhî'de cirîd-bâzlık sanʻatını icrâ ve bu mukābelede Binbaşı'ya ve neferâtına vâfir zer-i meskûk iʻtâsıyla gazve vü cihâda tahrîz ü iğrâ kılındılar. Ve sâbıkā İzmir Voyvodası olan Hasekî Hacı ʻOsmân Ağa'ya dahi iki yüz dört senesinden zabt eylemek üzere Kıbrıs Muhassıllığı tevcîh ve birkaç günden sonra Kapucu-başılık ile kadri terfîʻ ü tenvîh olunup, Cihân-zâde Hüseyin Bey dahi sefere meʼmûren Edirne'ye karîb mahallere geldikde gāyile-i seferden tahlîs-i nefs zımnında müteneffisân-ı Devlet'e ʻarz-ı bûd ve ne-bûd edüp, ʻamel ü iştigāli mekmen-i husûlde cilve-ger ve seferden ʻafv ve Muhassıllık ile tekrâr kâm-ver oldu.\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5378,
+    "thought_tokens": null,
+    "output_tokens": 808,
+    "total_tokens": 6186
+  },
+  "timestamp": 1770138222.090573
+}

@@ -1,98 +1,102 @@
 {
-  "total_pages": 22,
-  "successful": 20,
+  "total_pages": 23,
+  "successful": 21,
   "failed": 2,
   "results": [
     {
-      "page": 151,
-      "status": "success"
-    },
-    {
-      "page": 152,
-      "status": "success"
-    },
-    {
-      "page": 153,
-      "status": "success"
-    },
-    {
-      "page": 154,
-      "status": "failed",
-      "error": "Page 154 is a few-shot example, skipping."
-    },
-    {
-      "page": 155,
-      "status": "success"
-    },
-    {
-      "page": 156,
-      "status": "success"
-    },
-    {
-      "page": 157,
-      "status": "success"
-    },
-    {
-      "page": 158,
-      "status": "success"
-    },
-    {
-      "page": 159,
-      "status": "success"
-    },
-    {
-      "page": 160,
-      "status": "success"
-    },
-    {
-      "page": 161,
-      "status": "success"
-    },
-    {
-      "page": 162,
-      "status": "success"
-    },
-    {
-      "page": 163,
-      "status": "success"
-    },
-    {
-      "page": 164,
-      "status": "success"
-    },
-    {
-      "page": 165,
-      "status": "success"
-    },
-    {
-      "page": 166,
-      "status": "success"
-    },
-    {
-      "page": 167,
-      "status": "success"
-    },
-    {
-      "page": 168,
-      "status": "success"
-    },
-    {
-      "page": 169,
-      "status": "success"
-    },
-    {
-      "page": 170,
-      "status": "success"
-    },
-    {
-      "page": 171,
-      "status": "success"
-    },
-    {
       "page": 172,
+      "status": "success"
+    },
+    {
+      "page": 173,
+      "status": "success"
+    },
+    {
+      "page": 174,
+      "status": "success"
+    },
+    {
+      "page": 175,
+      "status": "success"
+    },
+    {
+      "page": 176,
+      "status": "success"
+    },
+    {
+      "page": 177,
+      "status": "success"
+    },
+    {
+      "page": 178,
+      "status": "success"
+    },
+    {
+      "page": 179,
+      "status": "success"
+    },
+    {
+      "page": 180,
+      "status": "success"
+    },
+    {
+      "page": 181,
+      "status": "success"
+    },
+    {
+      "page": 182,
+      "status": "success"
+    },
+    {
+      "page": 183,
+      "status": "success"
+    },
+    {
+      "page": 184,
+      "status": "success"
+    },
+    {
+      "page": 185,
+      "status": "success"
+    },
+    {
+      "page": 186,
+      "status": "success"
+    },
+    {
+      "page": 187,
+      "status": "success"
+    },
+    {
+      "page": 188,
+      "status": "success"
+    },
+    {
+      "page": 189,
+      "status": "success"
+    },
+    {
+      "page": 190,
+      "status": "success"
+    },
+    {
+      "page": 191,
+      "status": "success"
+    },
+    {
+      "page": 192,
       "status": "failed",
-      "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash\\nPlease retry in 40.108533294s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '40s'}]}}"
+      "error": "Page 192 is a few-shot example, skipping."
+    },
+    {
+      "page": 193,
+      "status": "success"
+    },
+    {
+      "page": 194,
+      "status": "failed",
+      "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash\\nPlease retry in 57.692119765s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '57s'}]}}"
     }
   ],
-  "timestamp": 1770051319.6775491
+  "timestamp": 1770138962.259076
 }

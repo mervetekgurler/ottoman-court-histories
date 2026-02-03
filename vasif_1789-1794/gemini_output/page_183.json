@@ -1,0 +1,11 @@
+{
+  "page": 183,
+  "raw_response": "```json\n{\n  \"page\": 183,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"olunduğuna binâ’en işbu Şevvâlü'l-mükerrem'in ikinci günü Paşa-yı mûmâ ileyh leşker-i bî-şümâr ile karşu tarafa güzâr edüp, bâ-tayy-i merâhil Boğdan ile Eflak beynini fâsıl olan Fokşan'a vâsıl olmuşidi. Keyfiyyet-i mezkûreye Moskovlu muttaliʻ olup, yedi bin kadar piyâde ve süvârî üzerine \\\"Suvarof\\\" nâm cenerali baş nasb edüp, mesfûr dahi nehr-i Siret'i hufyeten mürûr ve Fokşan'a karîb bir mahalli cây-gâh-ı ʻasker-i makhûr eylediği esnâda o havâlîde der-kemîn-i fursat olan Nemçe ʻaskeriyle muhâbere ve iki tarafdan hücûm zımnında müşâvere eylediklerine binâ’en Moskovlu Tikveş tarafından ve Nemçelü Açet tarafından hareket ile tertîb-i masûbe-i hadî‘at eylediklerine Kemânkeş Mustafâ Paşa ʻadem-i vukūf ile Yaş üzerine hareketin tarîk-i suhûletini cüst-cûda iken Şevvâl'in sekizinci günü istıtlâ‘-i ahvâl-i a‘dâ zımnında ilerüye tesyîr eylediği ʻasker-i endek-şümâr-ı İslâm üzerine aʻdânın süvârîsi bağteten hücûm edüp, muhârebe-i cüzʼiyye ʻakabinde vakt-i şâm erişüp, zulmet-i leyl fâsıl-ı mâbeyn-i hakk u bâtıl olmağla düşmen-i mekkâr ihfâ-yı ʻaded ü mikdâr kasdıyla verâsında olan mîşe-zârı câ-yı karâr eylediği ihbârı Paşa-yı mûmâ ileyhin maʻlûmu oldukda aʻdânın bağteten zuhûru her ne kadar ve hem-endâz-ı havâtır olduysa dahi maʻiyyetinde olan Mîr-i mîrân vesâyir ru’esâ-yı ʻasâkiri cemʻ edüp, baʻde'l-meşvere istihkâmâta dâyir baʻzı tedâbîre şürûʻ olunup, fi'l-cümle muhâbereye [28a] istiʻdâd tahsîl etmişidi. Verâdan zuhûr edecek aʻdâyı fikr etmeyüp, \\\"Düşmen-i mücerred kıbâle-i İslam'dadır\\\" cezmiyle mîşe-zârdan ʻale's-seher hurûc ve Fokşan'a vülûc üzere olan Moskov ʻaskerini istikbâl ve işgāl-i nâyire-i harb ü cidâl eyler iken meydân-ı muhârebenin cânib-i yesârından Nemçe ʻaskeri dahi ʻale'l-gafle zuhûr eylediğine binâ’en vekāyîʻ-i şedâyid-i harbiyyeden bî-haber ve sabr u sebât müstelzim-i feth ü zafer olduğunu fehm etmeyen bir fırka-i haybet-eser, firâr ʻani'z-zahf kebîresini irtikâb ve İbrâ’il tarafına şitâb vesâyir-i İslâm'a dahi ʻillet sirâyet-i târî olup, Bükreş vesâyir\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5378,
+    "thought_tokens": null,
+    "output_tokens": 929,
+    "total_tokens": 6307
+  },
+  "timestamp": 1770138545.721328
+}

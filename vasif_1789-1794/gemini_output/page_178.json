@@ -1,0 +1,11 @@
+{
+  "page": 178,
+  "raw_response": "```json\n{\n  \"page\": 178,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"celîli ile es-Seyyid Feyzullah Efendi bekâm ve Defter Emâneti ile Kethudâ-yı maʻzûlün tevsen-i harûn-ı kibr ü enfesi ilcâm olundu.\"\n    },\n    {\n      \"subheading\": \"Zikr-i baʻzı vukūʻât der-Bender ve fevt-i Varnalı-zâde Vezîr Selîm Paşa\",\n      \"body\": \"Kalas vakʻasında giriftâr-ı [25a] kayd-ı isâr olan ehl-i İslâm'ı Moskovlu, Leh memleketi derûnundan imrâr kaydına düşüp, Lehlü dahi Moskovlu'yu memleketlerine uğratmamak fikriyle sûret-i mümâ[naʻ]at izhâr ve ʻan-asl tarîk, iki semte münhasır olup, Leh memleketinden mürûr mümkin olmadığı hâlde, Bender'e karîb olan tarîkden geçmeğe mecbûriyyetleri bedîdâr olup, ancak bu kazıyyeye şâyed Bender'de mütehaşşid olan ehl-i İslâm tahsîl-i vukūf ile üserâyı tahlîs ederler evhâmı cây-gîr-i zamîr-i habâset-tahmîrleri olmağla, Bender'de olan ʻaskeri işgāl kasdıyla tarh-ı mansûbe-i mekr ü âl yaʻnî Bender'in bir muhâlif tarafından dört beş bin kadar süvârî irâ’et ü gāret kasdıyla gelmiş tarzında lâf-zen-i meydân-ı müsâdemet ve ʻasker-i İslâm, dahi derhâl mukābeleye mübâderet esnâsında temâmca garaz-ı işgāl istihsâl olunup, üserâ-yı İslâmiyye'yi diyâr-ı nekbet-medârlarına imrâr u îsâl ve baʻdehû cenge faysal verüp, geldikleri mahalle ʻinân-tâb-ı bagy u dalâl olduklarını Bender Serʻaskeri lede't-tahkīk Ordu-yi hümâyûn'a tenmîk ve böyle bir fursatın fevti zımnında engüşt-hâ-yı te’essüf ve ʻadem-i müsâʻade-i kaderi behâne ve zuhûr eden kusûrunu setr içün baʻzı aʻzâr-ı vâhiye îrâd u ibâne ile sîne-kûb-ı tehassür ü telehhüf oldu. Nazm: Ve ʻâcizü'r-reʼyi mizyâʻün li-fursatihî Hattâ izâ fâte emrün ʻâtebe'l-kaderâ. kāyid-i ceyş olanlara her hâlde şerîta-i intibâh ve teyakkuza riʻâyet ve ahvâl-i aʻdâyı istiknâh ile vâkıf-ı keyfiyyet ve baʻdehû iktizâsı ne ise icrâsına mübâşeret emr-i\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5378,
+    "thought_tokens": null,
+    "output_tokens": 813,
+    "total_tokens": 6191
+  },
+  "timestamp": 1770138346.820193
+}

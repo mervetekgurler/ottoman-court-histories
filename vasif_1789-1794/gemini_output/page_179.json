@@ -1,0 +1,11 @@
+{
+  "page": 179,
+  "raw_response": "```json\n{\n  \"page\": 179,\n  \"events\": [\n    {\n      \"subheading\": null,\n      \"body\": \"ehemm olduğu gayr-i mübhemdir. Düşmen-i mekkâr hasmına zafer bulmak içün her bâr gavta-hûr-ı bahr-ı gîr-gûn endîşe ve ihtilâs-ı vakt-i fursat ile bir nevʻ mazarrat [25b] îrâsını ʻâdet ü pîşe eylediği âşikâr iken Bender'de hâb-âlûd-ı gaflet ve bir sâʻat mahalle dek aʻdânın geldiğine vukūf-ı tahsîl etmemek nakīsesinden başka, ol kadar ehl-i İslâm'ın mukayyed u maglûl o tarafdan mürûrlarını ʻadem-i ihsâs muktezâ-yı belâdet-i tabîʻat ve belki cinâyet-i sarf ve mahz-ı hıyânetdir. \\n\\n Birkaç mâh mukaddem Bender imdâdına taʻyîn olunan Varnalı-zâde Vezîr Selîm Paşa hulûl-ı ecel-i mevʻûduyla ʻâzim-i dâr-ı bekā olup, ol havâlî ru’esâdan hâlî kalmamak içün mukaddemâ Eflak tarafına meʼmûr, Zereli-zâde Vezîr ‘Abdullah Paşa'nın meʼmûriyyeti Bender'e tahvîl ve Özi Serʻaskerliği dûş-i hamiyyetine tahmîl olunan Cezâyirli Vezîr Hasan Paşa'nın nâmzed olduğu hıdmete bakılmayıp, iktizâsına göre lâzım olan mahalde istihdâmı taraf-ı hümâyûn'dan işʻâr u emr olunmuş bulunduğuna binâ’en, takdîm-i ehemm kāʻidesine riʻâyet ile müşârun ileyhin İsmâʻîl'e ve andan Bender'e lühûk u vusûliyçün ısdâr-ı fermân ve sâbıkā İsmâʻîl Serʻaskeri Zihneli Vezîr Hasan Paşa'nın dahi Kavşan'da ikāmetine irâde cereyân ve ʻaskerin ol havâlîde ʻalâ-vechi'l-ikmâl tehaşşüd ü ictimâʻı lâzıme-i hâlden olmağla o esnâda Ordu-yi hümâyûn'a vürûd eden Sirozî İsmâʻîl Bey müstashibi olan süvârîyle cânib-i mezbûra taʻyîn ve Bender'de vukūʻ bulan şîve-i cüzʼiye müsteclib-i esbâb-ı takviye vü tarsîn oldu.\"\n    },\n    {\n      \"subheading\": \"Vukūʻ-ı tevcîhât der-Ordu-yi hümâyûn\",\n      \"body\": \"Âsitâne-i saʻâdet'de vukūʻ bulan tevcîhâtın haberi Ordu-yi hümâyân'a vârid oldukda, Ordu-yi hümâyûn'da dahi tevcîhât vukūʻ bulup, Bâb-ı ʻâlî'de olan hıdemâtın cümlesi mutasarrıf-ı sâbıklarına [26a] ibkā ve Nişâncılık ile sâbıkā Anadolu Muhâsebecisi Doğramacı-zâde ʻAbdullah Efendi nâyil-i aksa'l-gāye-i münâ olup, Baş-muhâsebe sâbıkā süvârî olan Feyzî Bey-zâde Mehmed Beyefendi'ye ve Anadolu [Muhâsebeciliği], Küçük ʻAli Efendi'ye ve Süvârî [Muhâsebeciliği], Beylikçi es-\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5378,
+    "thought_tokens": null,
+    "output_tokens": 963,
+    "total_tokens": 6341
+  },
+  "timestamp": 1770138386.482923
+}

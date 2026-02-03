@@ -1,0 +1,11 @@
+{
+  "page": 176,
+  "raw_response": "```json\n{\n  \"page\": 176,\n  \"events\": [\n    {\n      \"subheading\": \"‘Azl ü nasb-ı Ser-etıbbâ-i Hâssa\",\n      \"body\": \"Hekîm-başı olan Gevrek-zâde Hasan Efendi işbu Zilka‘de evâsıtında nâyil-i rütbe-i Mevleviyyet ve mevâlî vü kudât bi'l-fi‘l mansıblarını zabt ile icrâ-yı hükûmet etmek, bu esnâda râbıta-gîr-i karâr olan Nizâm-ı Cedîd fürû‘âtından olduğuna binâ’en, mansıbı olan Halebü'ş-şehbâ'ya ‘azîmet ve kemâl-i ‘iffet ü nezâhet ile ahkâm-ı İlahiyye'yi icrâya mübâderet eylemesi bâbında irâde-i ‘aliyye cereyân ve bu cihetle Hekîm-başılık hıdmet-i lâzımesinin hulüvvü nümâyân olmağla, müderrisîn-i kirâmdan ve Serây-ı hümâyûn hekîmlerinden olup, fenn-i tabâbetde mâhir ve akrânı beyninde hazâkati zâhir olan Mehmed Sâdık Efendi'ye Hâssa Hekîm-başılığı tevcîh ü ihsân olundu.\"\n    },\n    {\n      \"subheading\": \"Vekāyi‘-i Ordu-yi hümâyûn ve ‘azl-i Kethüdâ-yı Sadâret-penâhî\",\n      \"body\": \"Sadrıa‘zam ve Serdâr-ı ekrem hazretleri Rusçuğ'a vürûdundan sonra tertîbât-ı seferiyyeye ibtidâr Ve Mâhâbe Meni'stişâr mefhûmu üzere erkân-ı devleti ihzâr ve bir meclis-i hâfil tertîbi ile cem‘-i kibâr u sıgār edüp, a‘dâ-yı dînin [24a] taraf taraf memâlik-i İslâmiyye'ye sû-yi kasd fikrinde oldukları ve Yaş Kasabası'nda hulûl-i vakt-i muhârebeye intizâren ikāmet üzere olan baş-ceneralleri Nemçe tarafından vürûd eyleyecek askere iltihâk ve zünnâr-bend-i vifâk olarak Bükreş üzerine gelecekleri havâdisâtı istirâk olunmağla \\\"Mürettebât-ı Ordu-yi hümâyûn'dan olan levâzımât-ı mevcûde vâfî midir, değil midir ve ne vechile hareket etmek dîn ü devlete nâfi‘dir\\\" deyü huzzâr-ı meclisi istintâk eyledikde, Yeniçeri Ağası cevâba ibtidâr ve piyâde askerinin ekseri vârid olup, kusûru dahi ‘an-karîb gelmek üzere olduğun iş‘âr vesâyir piyâde ocağları ağaları dahi mühimmât ve neferâtın ber-vech-i tekmîl vücûdunu ihbâr ‘akabinde mühimmât tahmîl olunacak hayvânâta sarf-ı ‘inân ve henûz müretteb olan\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 5378,
+    "thought_tokens": null,
+    "output_tokens": 824,
+    "total_tokens": 6202
+  },
+  "timestamp": 1770138268.206097
+}
