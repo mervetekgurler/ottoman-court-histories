@@ -1,4 +1,7 @@
 .env
 pdf_corpus
 .DS_Store
-vasif_1789-1794/text_extraction_w_vertex.ipynb
+gemini_raw
+vasif_1789-1794/transliteration_pages
+vasif_1789-1794/transliteration_json
+vasif_1789-1794/gemini_output
