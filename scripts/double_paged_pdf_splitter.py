@@ -29,19 +29,31 @@ from pypdf.generic import RectangleObject
 def split_page_in_half(page):
     media_box = page.mediabox
     x0, y0, x1, y1 = map(float, [media_box.left, media_box.bottom, media_box.right, media_box.top])
-    mid_x = (x0 + x1) / 2.0
-
-    left_box = RectangleObject([x0, y0, mid_x, y1])
-    right_box = RectangleObject([mid_x, y0, x1, y1])
-
-    left_page = copy.copy(page)
-    left_page.mediabox = left_box
-    left_page.cropbox = left_box
-
-    right_page = copy.copy(page)
-    right_page.mediabox = right_box
-    right_page.cropbox = right_box
-
+    width = x1 - x0
+    height = y1 - y0
+    # Always split along the longer side (for double-page scans)
+    if width >= height:
+        # Split vertically (left/right)
+        mid_x = (x0 + x1) / 2.0
+        left_box = RectangleObject([x0, y0, mid_x, y1])
+        right_box = RectangleObject([mid_x, y0, x1, y1])
+        left_page = copy.copy(page)
+        left_page.mediabox = left_box
+        left_page.cropbox = left_box
+        right_page = copy.copy(page)
+        right_page.mediabox = right_box
+        right_page.cropbox = right_box
+    else:
+        # Split horizontally (top/bottom) (should not happen for book scans, but just in case)
+        mid_y = (y0 + y1) / 2.0
+        left_box = RectangleObject([x0, mid_y, x1, y1])
+        right_box = RectangleObject([x0, y0, x1, mid_y])
+        left_page = copy.copy(page)
+        left_page.mediabox = left_box
+        left_page.cropbox = left_box
+        right_page = copy.copy(page)
+        right_page.mediabox = right_box
+        right_page.cropbox = right_box
     return left_page, right_page
 
 def parse_args():
@@ -56,6 +68,7 @@ def main():
 
     input_pdf = args.input
     output_pdf = args.output or input_pdf
+
 
     reader = PdfReader(input_pdf)
     writer = PdfWriter()
