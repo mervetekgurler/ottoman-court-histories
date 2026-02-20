@@ -27,7 +27,10 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import RectangleObject
 
 def split_page_in_half(page):
-    media_box = page.mediabox
+    if page.cropbox:
+        media_box = page.cropbox # this is for scanned PDFs that have a cropbox set to the actual content area, which is common for book scans
+    else:
+        media_box = page.mediabox # fallback to mediabox if cropbox is not set, which is more common for regular PDFs. This should still work for scanned PDFs that don't have a cropbox, but may include extra whitespace around the content.
     x0, y0, x1, y1 = map(float, [media_box.left, media_box.bottom, media_box.right, media_box.top])
     width = x1 - x0
     height = y1 - y0
