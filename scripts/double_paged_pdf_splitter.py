@@ -18,7 +18,6 @@ Example:
     python double_paged_pdf_splitter.py input.pdf -o output.pdf -p 10
 """
 
-
 import argparse
 import copy
 import os
@@ -26,44 +25,82 @@ import tempfile
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import RectangleObject
 
+def _reading_order_key(page):
+    """
+    Return a key that orders pages in natural reading order.
+
+    The centre point of the mediabox is transformed according to the page’s
+    `/Rotate` entry.  PDF rotation values are *clockwise*, so the point
+    must be rotated clockwise by the given amount; the returned tuple is
+    ``(visual‑x, –visual‑y)`` so that smaller x (left‑most) comes first and,
+    on a tie, larger y (top‑most) comes first.
+    """
+    m = page.mediabox
+    x_c = (float(m.left) + float(m.right)) / 2.0
+    y_c = (float(m.bottom) + float(m.top)) / 2.0
+
+    rot = (int(page.get("/Rotate") or 0) % 360)
+    # rotate the centre point clockwise
+    if rot == 90:
+        rx, ry = y_c, -x_c
+    elif rot == 180:
+        rx, ry = -x_c, -y_c
+    elif rot == 270:
+        rx, ry = -y_c, x_c
+    else:                        # rot == 0
+        rx, ry = x_c, y_c
+
+    return (rx, -ry)
+
+
 def split_page_in_half(page):
-    if page.cropbox:
-        media_box = page.cropbox # this is for scanned PDFs that have a cropbox set to the actual content area, which is common for book scans
-    else:
-        media_box = page.mediabox # fallback to mediabox if cropbox is not set, which is more common for regular PDFs. This should still work for scanned PDFs that don't have a cropbox, but may include extra whitespace around the content.
-    x0, y0, x1, y1 = map(float, [media_box.left, media_box.bottom, media_box.right, media_box.top])
+    """
+    Split a single page object in two and return the two halves in reading order.
+
+    The returned pair is guaranteed to be (left‑half, right‑half) for a vertical
+    split, or (top‑half, bottom‑half) for a horizontal split.  Rotation and
+    reversed cropboxes are handled correctly.
+    """
+    # choose the “active” box – cropbox if it exists, mediabox otherwise
+    media_box = page.cropbox or page.mediabox
+
+    # normalise coordinates so that left<right and bottom<top
+    x0, x1 = sorted([float(media_box.left), float(media_box.right)])
+    y0, y1 = sorted([float(media_box.bottom), float(media_box.top)])
     width = x1 - x0
     height = y1 - y0
-    # Always split along the longer side (for double-page scans)
+
+    # two independent copies
+    p1 = copy.deepcopy(page)
+    p2 = copy.deepcopy(page)
+
     if width >= height:
-        # Split vertically (left/right)
+        # vertical split in PDF coordinates
         mid_x = (x0 + x1) / 2.0
-        left_box = RectangleObject([x0, y0, mid_x, y1])
-        right_box = RectangleObject([mid_x, y0, x1, y1])
-        left_page = copy.copy(page)
-        left_page.mediabox = left_box
-        left_page.cropbox = left_box
-        right_page = copy.copy(page)
-        right_page.mediabox = right_box
-        right_page.cropbox = right_box
+        box1 = RectangleObject([x0, y0, mid_x, y1])
+        box2 = RectangleObject([mid_x, y0, x1, y1])
     else:
-        # Split horizontally (top/bottom) (should not happen for book scans, but just in case)
+        # horizontal split – top half first
         mid_y = (y0 + y1) / 2.0
-        left_box = RectangleObject([x0, mid_y, x1, y1])
-        right_box = RectangleObject([x0, y0, x1, mid_y])
-        left_page = copy.copy(page)
-        left_page.mediabox = left_box
-        left_page.cropbox = left_box
-        right_page = copy.copy(page)
-        right_page.mediabox = right_box
-        right_page.cropbox = right_box
-    return left_page, right_page
+        box1 = RectangleObject([x0, mid_y, x1, y1])
+        box2 = RectangleObject([x0, y0, x1, mid_y])
+
+    p1.mediabox = p1.cropbox = box1
+    p2.mediabox = p2.cropbox = box2
+
+    # sort by visual reading order (accounts for rotation)
+    pages = sorted((p1, p2), key=_reading_order_key)
+    return pages[0], pages[1]
+
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Split double-page scanned PDF into single pages.")
+    parser = argparse.ArgumentParser(
+        description="Split double-page scanned PDF into single pages.")
     parser.add_argument("input", help="Path to input PDF")
-    parser.add_argument("-o", "--output", help="Path to output PDF (default: replace input in place)")
-    parser.add_argument("-p", "--pages", type=int, help="Number of pages to split (default: all pages)")
+    parser.add_argument("-o", "--output",
+                        help="Path to output PDF (default: replace input in place)")
+    parser.add_argument("-p", "--pages", type=int,
+                        help="Number of pages to split (default: all pages)")
     return parser.parse_args()
 
 def main():
@@ -71,7 +108,6 @@ def main():
 
     input_pdf = args.input
     output_pdf = args.output or input_pdf
-
 
     reader = PdfReader(input_pdf)
     writer = PdfWriter()
@@ -86,7 +122,6 @@ def main():
         writer.add_page(right_page)
 
     if output_pdf == input_pdf:
-        # write to temp, then replace original
         fd, tmp_path = tempfile.mkstemp(suffix=".pdf")
         os.close(fd)
         with open(tmp_path, "wb") as f:
