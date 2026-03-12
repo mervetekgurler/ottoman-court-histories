@@ -8,6 +8,11 @@ tracks Hijri year markers, and outputs a single events CSV.
 Usage:
     python post_process.py --raw path/to/raw_jsons/ --out path/to/clean_jsons/ --csv events.csv --start-year 1166
     python post_process.py --raw path/to/raw_jsons/ --out path/to/clean_jsons/ --csv events.csv --start-year 1166 --work vasif_1752
+    python post_process.py --raw path/to/raw_jsons/ --out path/to/clean_jsons/ --csv events.csv --start-year 1190 --year-mode from-marker
+
+    Work name is inferred from the --raw folder name; override with --work.
+    --year-mode mid (default): work starts mid-year, first marker = start_year+1.
+    --year-mode from-marker:   work has intro material, first marker = start_year.
 
 Fixes applied (per-page pass):
     Case 1 — body key missing entirely:
@@ -28,6 +33,11 @@ Fixes applied (per-page pass):
           (b) An editorial continuation {subheading: "[introduction to year_title_lowercased]", body: <original body>}
         The "[introduction to ...]" prefix marks the inserted event visually and
         prevents is_year_marker_sub() from re-matching it.
+
+    Case 6 — clean year marker immediately followed by a subheading-null event:
+        The following event's subheading is set to "[introduction to year_title_lowercased]".
+        This mirrors the Case 5 output format for the case where the model correctly
+        nulled the year marker body but forgot to give the next event its own subheading.
 """
 
 import os
@@ -208,21 +218,49 @@ def fix_events(events, normal_subheading_median):
 
         cleaned.append(ev)
 
+    # ── Case 6: year marker immediately followed by a null-subheading event ──
+    # If the model correctly emitted {subheading: YEAR_TITLE, body: null} but
+    # then gave the very next event no subheading, assign it the same
+    # "[introduction to year_title_lowercased]" label that Case 5 would have
+    # produced had the body been attached to the year marker directly.
+    for i, ev in enumerate(cleaned):
+        if not isinstance(ev, dict):
+            continue
+        sub = ev.get("subheading") or ""
+        body = ev.get("body")
+        body_empty = body is None or body in ("null", "")
+        if is_year_marker_sub(sub) and body_empty:
+            # Look at the immediately following event
+            if i + 1 < len(cleaned):
+                nxt = cleaned[i + 1]
+                if isinstance(nxt, dict) and not nxt.get("subheading"):
+                    nxt["subheading"] = f"[introduction to {sub.lower()}]"
+                    fix_log.append(("case6", i + 2))  # 1-based index of the next event
+
     return cleaned, fix_log
 
 
 # ─── Merge continuations + year tracking ──────────────────────────────────────
 
-def merge_continuations(clean_dir, start_year):
+def merge_continuations(clean_dir, start_year, year_mode="mid"):
     """
     Walk cleaned page files in order. Merge cross-page continuations and
     track year markers.
 
     Rules:
-    - VEKĀYİ year marker (body null/empty): flush current event, increment year,
+    - VEKĀYİ year marker (body null/empty): flush current event, update year,
       do NOT emit the marker as an event.
     - subheading is None: continuation — append body to current event.
     - subheading present: start a new event (flush previous first).
+
+    year_mode controls how the first marker is handled:
+    - 'mid' (default): year starts at start_year; each marker increments by 1.
+      Use when the corpus begins mid-year and the first marker is year 2.
+    - 'from-marker': year starts at start_year; the first marker sets the year
+      to start_year (no increment); subsequent markers increment normally.
+      Use when the corpus opens with introductory material and the first marker
+      refers to start_year itself.
+    In both modes, pre-marker events carry start_year.
 
     Returns a list of event dicts: {subheading, body, pages, year}
     """
@@ -232,9 +270,10 @@ def merge_continuations(clean_dir, start_year):
         key=lambda p: int(p.stem.split("_")[1])
     )
 
-    merged_events = []
-    current_event = None
-    current_year  = start_year
+    merged_events     = []
+    current_event     = None
+    current_year      = start_year
+    first_marker_seen = False
 
     for pf in page_files:
         with open(pf, "r", encoding="utf-8") as f:
@@ -255,7 +294,12 @@ def merge_continuations(clean_dir, start_year):
                 if current_event is not None:
                     merged_events.append(current_event)
                     current_event = None
-                current_year += 1
+                if year_mode == "from-marker" and not first_marker_seen:
+                    # First marker declares start_year itself — don't increment.
+                    pass
+                else:
+                    current_year += 1
+                first_marker_seen = True
                 continue
 
             # ── Volume title marker (e.g. [METİN CİLD-İ SÂNÎ]) ───
@@ -327,10 +371,18 @@ def main():
                         help="First Hijri year covered by this work (e.g. 1166). "
                              "Each VEKĀYİ marker encountered increments this by 1.")
     parser.add_argument("--work",       default=None,
-                        help="Optional work identifier written to the CSV (e.g. vasif_1752).")
+                        help="Work identifier for the CSV 'work' column. "
+                             "Defaults to the folder name of --raw if not specified.")
+    parser.add_argument("--year-mode",  default="mid", choices=["mid", "from-marker"],
+                        help="'mid' (default): corpus starts mid-year; first VEKĀYİ marker "
+                             "increments to start_year+1. "
+                             "'from-marker': corpus has intro material before the first marker; "
+                             "first marker sets the year to start_year (no increment). "
+                             "In both modes, pre-marker events carry start_year.")
     args = parser.parse_args()
 
     raw_dir   = Path(args.raw)
+    work_name = args.work or raw_dir.resolve().name
     clean_dir = Path(args.out)
     csv_path  = Path(args.csv)
     csv_path.parent.mkdir(parents=True, exist_ok=True)
@@ -391,6 +443,7 @@ def main():
         "case3": "Null body, non-year",
         "case4": "Subheading longer than body and median",
         "case5": "Year marker with body text (split into two events)",
+        "case6": "Year marker followed by subheading-null event (label assigned)",
     }
     for case_key, label in case_labels.items():
         files = []
@@ -405,34 +458,30 @@ def main():
                 print(f"  - {x['file']}: events {x['idxs']}")
 
     # ── Phase 2: merge continuations ──────────────────────────────
-    print(f"\nMerging continuations (start year: {args.start_year})…", file=sys.stderr)
-    merged_events = merge_continuations(clean_dir, args.start_year)
+    print(f"\nMerging continuations (start year: {args.start_year}, mode: {args.year_mode})…", file=sys.stderr)
+    merged_events = merge_continuations(clean_dir, args.start_year, args.year_mode)
 
     with_year    = sum(1 for e in merged_events if e.get("year"))
     without_year = sum(1 for e in merged_events if not e.get("year"))
     print(f"\n✅ Merged events: {len(merged_events)}")
     print(f"   With year:    {with_year}")
     if without_year:
-        print(f"   ⚠️  Without year: {without_year}  (events before first VEKĀYİ marker)")
+        print(f"   ⚠️  Without year: {without_year}")
 
     # ── Phase 3: write CSV ────────────────────────────────────────
-    fieldnames = ["event_id", "subheading", "body", "pages", "year"]
-    if args.work:
-        fieldnames = ["work"] + fieldnames
+    fieldnames = ["work", "subheading", "body", "pages", "year"]
 
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         for i, ev in enumerate(merged_events, start=1):
             row = {
-                "event_id":  i,
+                "work":       work_name,
                 "subheading": ev.get("subheading") or "",
                 "body":       ev.get("body") or "",
                 "pages":      ",".join(map(str, ev.get("pages", []))),
                 "year":       ev.get("year") or "",
             }
-            if args.work:
-                row["work"] = args.work
             writer.writerow(row)
 
     print(f"\n✅ Saved {len(merged_events)} events → {csv_path}")
