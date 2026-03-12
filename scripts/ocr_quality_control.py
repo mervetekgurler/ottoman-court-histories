@@ -22,11 +22,11 @@ from pypdf import PdfReader
 
 # ─── Patterns ─────────────────────────────────────────────────────────────────
 
-YEAR_PATTERN = re.compile(r"VEK[AÂĀ]Y[İI]", re.IGNORECASE)
+YEAR_PATTERN = re.compile(r"V[EAÂĀ]K[AÂĀ]Y[İI]", re.IGNORECASE)
 SENE_PATTERN = re.compile(r" sene", re.IGNORECASE)
 
 SUSPECT_PATTERNS = [
-    (re.compile(r"m[aâ]dde",      re.IGNORECASE), "contains 'madde'"),
+    (re.compile(r"\bm[aâ]dde\s*[:.،]?\s*$",      re.IGNORECASE), "contains 'madde' in terminal position"),
     (re.compile(r"n[aâ]zm",       re.IGNORECASE), "contains 'nazm'"),
     (re.compile(r"n[aâ]z[iıî]m",  re.IGNORECASE), "contains 'nazım'"),
     (re.compile(r"m[iîı]sra",     re.IGNORECASE), "contains 'mısra'"),

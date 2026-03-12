@@ -52,11 +52,11 @@ from statistics import median
 
 # ─── Patterns ─────────────────────────────────────────────────────────────────
 
-VEKAYI_PATTERN = re.compile(r"VEK[AÂĀ]Y[İI]", re.IGNORECASE)
+VEKAYI_PATTERN = re.compile(r"V[EAÂĀ]K[AÂĀ]Y[İI]", re.IGNORECASE)
 SENE_PATTERN   = re.compile(r"sene", re.IGNORECASE)
 
 SUSPECT_PATTERNS = [
-    re.compile(r"m[aâ]dde",      re.IGNORECASE),
+    re.compile(r"\bm[aâ]dde\s*[:.،]?\s*$",      re.IGNORECASE),
     re.compile(r"n[aâ]zm",       re.IGNORECASE),
     re.compile(r"n[aâ]z[iıî]m",  re.IGNORECASE),
     re.compile(r"m[iîı]sra",     re.IGNORECASE),
