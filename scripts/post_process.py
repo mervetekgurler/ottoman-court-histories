@@ -81,7 +81,7 @@ from statistics import median
 
 # ─── Patterns ─────────────────────────────────────────────────────────────────
 
-VEKAYI_PATTERN = re.compile(r"V[EAÂĀ]K[AÂĀ]Y[İI]", re.IGNORECASE)
+VEKAYI_PATTERN = re.compile(r"V[EAÂĀ][KĶ][AÂĀ]Y[İI]", re.IGNORECASE)
 SENE_PATTERN   = re.compile(r"sene", re.IGNORECASE)
 
 SUSPECT_PATTERNS = [
@@ -99,7 +99,8 @@ SUSPECT_PATTERNS = [
 
 # Arabic/Ottoman definite article prefix — bodies starting with these are not
 # genuine lowercase starts and should not be flagged.
-EL_PREFIX_PATTERN = re.compile(r"^e[lŀ][-\u2010\u2011]", re.IGNORECASE)
+# expanded to include ez- and be- like ez-Kadim or be-Hikmet
+EL_PREFIX_PATTERN = re.compile(r"^(e[lz]|be)[-\u2010\u2011]", re.IGNORECASE)
 
 # Volume/section title markers inserted editorially by the OCR model,
 # e.g. "[METİN CİLD-İ SÂNÎ]", "[METİN CİLD-İ SÂLİS]".

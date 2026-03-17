@@ -22,7 +22,7 @@ from pypdf import PdfReader
 
 # ─── Patterns ─────────────────────────────────────────────────────────────────
 
-YEAR_PATTERN = re.compile(r"V[EAÂĀ]K[AÂĀ]Y[İI]", re.IGNORECASE)
+YEAR_PATTERN = re.compile(r"V[EAÂĀ][KĶ][AÂĀ]Y[İI]", re.IGNORECASE)
 SENE_PATTERN = re.compile(r" sene", re.IGNORECASE)
 
 SUSPECT_PATTERNS = [
@@ -63,7 +63,8 @@ LOWERCASE_BODY_PATTERN = re.compile(r"^[\'\'\"\ʻ\u02BB\u02BC]?\s*[a-zğüşıö
 
 # Arabic/Ottoman definite article prefix — bodies starting with these are not
 # genuine lowercase starts (el-Yevm, el-Hâletü, etc.).
-EL_PREFIX_PATTERN = re.compile(r"^e[lŀ][-\u2010\u2011]", re.IGNORECASE)
+# expanded to include ez- and be- like ez-Kadim or be-Hikmet
+EL_PREFIX_PATTERN = re.compile(r"^(e[lz]|be)[-\u2010\u2011]", re.IGNORECASE)
 
 # ─── Utilities ────────────────────────────────────────────────────────────────
 
