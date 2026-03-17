@@ -20,6 +20,12 @@ Usage:
     #   93:1
     python post_process.py --raw ... --out ... --csv ... --start-year 1190 --skip skip.txt
 
+    # Exclude pages: skip specific pages entirely (e.g. a table of contents).
+    # Accepts individual pages and ranges, comma-separated.
+    # Examples: --exclude-pages 374-385
+    #           --exclude-pages 374-385,400,412
+    python post_process.py --raw ... --out ... --csv ... --start-year 1190 --exclude-pages 374-385
+
     Work name is inferred from the --raw folder name; override with --work.
     --year-mode mid (default): work starts mid-year, first marker = start_year+1.
     --year-mode from-marker:   work has intro material, first marker = start_year.
@@ -83,6 +89,8 @@ SUSPECT_PATTERNS = [
     re.compile(r"n[aâ]zm",       re.IGNORECASE),
     re.compile(r"n[aâ]z[iıî]m",  re.IGNORECASE),
     re.compile(r"m[iîı]sra",     re.IGNORECASE),
+    re.compile(r"[sş][iîı]['\u2018\u2019]?[iy]?[iîı]r", re.IGNORECASE), # şiir, şi'r, şi'ir, siir, si'r
+    re.compile(r"b[eé]yt", re.IGNORECASE), # beyt
     re.compile(r":$"),
     re.compile(r"\.$"),
     re.compile(r",$"),
@@ -119,6 +127,23 @@ def parse_raw_response(raw):
         return json.loads(cleaned), None
     except json.JSONDecodeError as e:
         return None, str(e)
+
+
+def parse_exclude_pages(spec):
+    """Parse a comma-separated list of pages/ranges into a set of ints.
+    e.g. '374-385,400,412' -> {374,375,...,385,400,412}
+    """
+    result = set()
+    if not spec:
+        return result
+    for part in spec.split(','):
+        part = part.strip()
+        if '-' in part:
+            a, b = part.split('-', 1)
+            result.update(range(int(a), int(b) + 1))
+        else:
+            result.add(int(part))
+    return result
 
 
 def is_year_marker_sub(sub):
@@ -315,7 +340,7 @@ def fix_events(events, normal_subheading_median, skip_indices=None):
 
 # ─── Merge continuations + year tracking ──────────────────────────────────────
 
-def merge_continuations(clean_dir, start_year=None, year_mode="mid", no_year=False):
+def merge_continuations(clean_dir, start_year=None, year_mode="mid", no_year=False, excluded_pages=None):
     """
     Walk cleaned page files in order. Merge cross-page continuations and
     track year markers.
@@ -338,6 +363,8 @@ def merge_continuations(clean_dir, start_year=None, year_mode="mid", no_year=Fal
     no_year=True: instead of integer years, each event's 'year' field holds the
     raw subheading text of the most recent year marker. Events before the first
     marker are backfilled with that first marker text once it is seen.
+
+    excluded_pages: set of filename page numbers to skip entirely.
 
     Returns a list of event dicts: {subheading, body, filename_pages, model_pages, year}
     # filename_pages = PDF page numbers from filenames (physical, authoritative)
@@ -362,11 +389,12 @@ def merge_continuations(clean_dir, start_year=None, year_mode="mid", no_year=Fal
             page = json.load(f)
 
         filename_page = int(pf.stem.split("_")[1])
+        if excluded_pages and filename_page in excluded_pages:
+            continue
         model_page    = page.get("page")
         if model_page is not None and model_page != filename_page:
             page_mismatches.append((filename_page, model_page))
-        page_num = filename_page
-        events   = page.get("events", [])
+        events        = page.get("events", [])
 
         for ev in events:
             if not isinstance(ev, dict):
@@ -485,6 +513,9 @@ def main():
                              "(one per line, # for comments). Copy [skip id:] values "
                              "from the QC report. Events at those positions bypass "
                              "cases 2/3/4 restructuring.")
+    parser.add_argument("--exclude-pages", default=None,
+                        help="Pages to skip entirely, e.g. '374-385' or '374-385,400'. "
+                             "Accepts individual numbers and ranges, comma-separated.")
     parser.add_argument("--work",       default=None,
                         help="Work identifier for the CSV 'work' column. "
                              "Defaults to the folder name of --raw if not specified.")
@@ -521,6 +552,11 @@ def main():
         total_skips = sum(len(v) for v in skip_lookup.values())
         print(f"Loaded skip list: {total_skips} entr{'y' if total_skips == 1 else 'ies'} across {len(skip_lookup)} page(s)", file=sys.stderr)
 
+    excluded_pages = parse_exclude_pages(args.exclude_pages)
+    if excluded_pages:
+        print(f"Excluding {len(excluded_pages)} page(s): "
+              f"{sorted(excluded_pages)}", file=sys.stderr)
+
     raw_dir   = Path(args.raw)
     work_name = args.work or raw_dir.resolve().name
     clean_dir = Path(args.out)
@@ -550,6 +586,9 @@ def main():
     fix_log      = []
 
     for jf in raw_files:
+        if int(jf.stem.split("_")[1]) in excluded_pages:
+            continue
+
         with open(jf, "r", encoding="utf-8") as f:
             wrapper = json.load(f)
 
@@ -606,7 +645,8 @@ def main():
     else:
         print(f"\nMerging continuations (start year: {args.start_year}, mode: {args.year_mode})…", file=sys.stderr)
     merged_events = merge_continuations(
-        clean_dir, args.start_year, args.year_mode, no_year=args.no_year
+        clean_dir, args.start_year, args.year_mode, no_year=args.no_year,
+        excluded_pages=excluded_pages
     )
 
     with_year    = sum(1 for e in merged_events if e.get("year"))

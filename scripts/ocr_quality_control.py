@@ -30,6 +30,8 @@ SUSPECT_PATTERNS = [
     (re.compile(r"n[aâ]zm",       re.IGNORECASE), "contains 'nazm'"),
     (re.compile(r"n[aâ]z[iıî]m",  re.IGNORECASE), "contains 'nazım'"),
     (re.compile(r"m[iîı]sra",     re.IGNORECASE), "contains 'mısra'"),
+    (re.compile(r"[sş][iîı]['\u2018\u2019]?[iy]?[iîı]r", re.IGNORECASE), "contains 'şiir'"),
+    (re.compile(r"b[eé]yt", re.IGNORECASE), "contains 'beyt'"),
     (re.compile(r":$"),                             "ends with ':'"),
     (re.compile(r"\.$"),                            "ends with '.'"),
     (re.compile(r",$"),                             "ends with ','"),
