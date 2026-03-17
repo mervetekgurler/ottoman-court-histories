@@ -10,9 +10,25 @@ Usage:
     python post_process.py --raw path/to/raw_jsons/ --out path/to/clean_jsons/ --csv events.csv --start-year 1166 --work vasif_1752
     python post_process.py --raw path/to/raw_jsons/ --out path/to/clean_jsons/ --csv events.csv --start-year 1190 --year-mode from-marker
 
+    # No-year mode: use when year markers repeat or are ambiguous.
+    python post_process.py --raw ... --out ... --csv ... --no-year
+
+    # Skip-list: prevent specific events from being restructured by cases 2/3/4.
+    # Copy [skip id: PAGE:INDEX] values from the QC report into a plain text file.
+    # Lines starting with # are comments. Example:
+    #   285:2
+    #   93:1
+    python post_process.py --raw ... --out ... --csv ... --start-year 1190 --skip skip.txt
+
     Work name is inferred from the --raw folder name; override with --work.
     --year-mode mid (default): work starts mid-year, first marker = start_year+1.
     --year-mode from-marker:   work has intro material, first marker = start_year.
+    --no-year and --start-year/--year-mode are mutually exclusive.
+
+    subheading_note handling:
+    If an event has a subheading_note field, it is appended to the body using the
+    separator '[NOTE: ...]'. If body is null, the note becomes the entire body.
+    Events with a subheading_note are exempt from cases 2/3/4 restructuring.
 
 Fixes applied (per-page pass):
     Case 1 — body key missing entirely:
@@ -33,6 +49,13 @@ Fixes applied (per-page pass):
           (b) An editorial continuation {subheading: "[introduction to year_title_lowercased]", body: <original body>}
         The "[introduction to ...]" prefix marks the inserted event visually and
         prevents is_year_marker_sub() from re-matching it.
+
+    Case 7 — subheading consists entirely of Arabic/Persian script:
+        Almost certainly an inline Quranic or literary quote misidentified as a
+        heading. Same restructure as cases 2/3/4: subheading moved to front of
+        body, subheading set to null so it merges as a continuation.
+        Runs before the note-exempt bypass so Arabic-script subheadings are
+        always demoted even when a subheading_note is present.
 
     Case 6 — clean year marker immediately followed by a subheading-null event:
         The following event's subheading is set to "[introduction to year_title_lowercased]".
@@ -120,6 +143,18 @@ def is_uppercase_title(s):
     return sum(1 for c in letters if c.isupper()) / len(letters) >= 0.80
 
 
+def is_arabic_script_only(s):
+    """Return True if s contains at least one Arabic-script char and no
+    Latin or Ottoman-Latin letters. Detects inline Quranic/Persian quotes
+    misidentified as subheadings.
+    """
+    if not s:
+        return False
+    has_arabic = bool(re.search(r'[\u0600-\u06FF]', s))
+    has_latin  = bool(re.search(r'[A-Za-z\u011F\u00FC\u015F\u0131\u00F6\u00E7\u00E2\u00EE\u00FB\u011E\u00DC\u015E\u0130\u00D6\u00C7\u00C2\u00CE\u00DB]', s))
+    return has_arabic and not has_latin
+
+
 def compute_normal_subheading_median(json_files):
     """
     Median subheading length across 'normal' events:
@@ -145,12 +180,21 @@ def compute_normal_subheading_median(json_files):
 
 # ─── Fix pass ─────────────────────────────────────────────────────────────────
 
-def fix_events(events, normal_subheading_median):
+def fix_events(events, normal_subheading_median, skip_indices=None):
     """
     Fix structural problems in one page's event list.
 
     Returns (cleaned_events, fix_log) where fix_log is a list of
     (case_key, original_1based_index) tuples.
+
+    skip_indices: a set of 1-based event indices (ints) within this page that
+    should bypass cases 2/3/4 restructuring. Copy [skip id: PAGE:INDEX] values
+    from the QC report.
+
+    subheading_note: if an event carries this field, its text is merged into the
+    body as '[NOTE: <text>]' before any restructuring check. Events with a
+    subheading_note are then exempt from cases 2/3/4 (the note signals the
+    subheading is genuine even when body is null).
     """
     if not isinstance(events, list):
         return events, []
@@ -166,6 +210,17 @@ def fix_events(events, normal_subheading_median):
         sub  = ev.get("subheading") or ""
         body = ev.get("body")
         body_empty = body is None or body in ("null", "")
+
+        # ── subheading_note: merge into body before any restructuring ────
+        note = ev.get("subheading_note") or ""
+        if note:
+            if body_empty:
+                ev["body"] = f"[NOTE: {note}]"
+            else:
+                ev["body"] = f"{body}\n\n[NOTE: {note}]"
+            # Re-evaluate body_empty after note merge
+            body   = ev["body"]
+            body_empty = False
 
         # ── Case 1: body key missing entirely ────────────────────
         if "body" not in ev:
@@ -195,6 +250,24 @@ def fix_events(events, normal_subheading_median):
         # These are structural dividers emitted by the model and should
         # not be restructured by cases 2/3/4.
         if not sub and not body_empty and VOLUME_TITLE_PATTERN.match(body or ""):
+            cleaned.append(ev)
+            continue
+
+        # ── Case 7: Arabic/Persian-script-only subheading ─────────
+        # Must run before the note-exempt bypass so Arabic-script subheadings
+        # are always demoted even when a subheading_note is present.
+        # The note text was already merged into ev["body"] above, so it is
+        # preserved correctly after demotion.
+        if bool(sub) and is_arabic_script_only(sub):
+            existing_body = "" if body_empty else (body or "")
+            ev["body"]       = f"{sub}\n\n{existing_body}".strip()
+            ev["subheading"] = None
+            fix_log.append(("case7", idx))
+            cleaned.append(ev)
+            continue
+
+        # ── Skip-list / note-exempt: bypass restructuring ─────────────
+        if (skip_indices and idx in skip_indices) or note:
             cleaned.append(ev)
             continue
 
@@ -242,7 +315,7 @@ def fix_events(events, normal_subheading_median):
 
 # ─── Merge continuations + year tracking ──────────────────────────────────────
 
-def merge_continuations(clean_dir, start_year, year_mode="mid"):
+def merge_continuations(clean_dir, start_year=None, year_mode="mid", no_year=False):
     """
     Walk cleaned page files in order. Merge cross-page continuations and
     track year markers.
@@ -262,7 +335,13 @@ def merge_continuations(clean_dir, start_year, year_mode="mid"):
       refers to start_year itself.
     In both modes, pre-marker events carry start_year.
 
-    Returns a list of event dicts: {subheading, body, pages, year}
+    no_year=True: instead of integer years, each event's 'year' field holds the
+    raw subheading text of the most recent year marker. Events before the first
+    marker are backfilled with that first marker text once it is seen.
+
+    Returns a list of event dicts: {subheading, body, filename_pages, model_pages, year}
+    # filename_pages = PDF page numbers from filenames (physical, authoritative)
+    # model_pages    = page numbers reported by the OCR model (for manuscript citation)
     """
     clean_dir  = Path(clean_dir)
     page_files = sorted(
@@ -272,14 +351,21 @@ def merge_continuations(clean_dir, start_year, year_mode="mid"):
 
     merged_events     = []
     current_event     = None
-    current_year      = start_year
+    current_year      = start_year   # integer (normal mode); None in no-year mode
+    current_marker    = None         # raw marker text (no-year mode)
     first_marker_seen = False
+
+    page_mismatches = []  # [(filename_page, model_page)]
 
     for pf in page_files:
         with open(pf, "r", encoding="utf-8") as f:
             page = json.load(f)
 
-        page_num = page.get("page")
+        filename_page = int(pf.stem.split("_")[1])
+        model_page    = page.get("page")
+        if model_page is not None and model_page != filename_page:
+            page_mismatches.append((filename_page, model_page))
+        page_num = filename_page
         events   = page.get("events", [])
 
         for ev in events:
@@ -294,11 +380,17 @@ def merge_continuations(clean_dir, start_year, year_mode="mid"):
                 if current_event is not None:
                     merged_events.append(current_event)
                     current_event = None
-                if year_mode == "from-marker" and not first_marker_seen:
-                    # First marker declares start_year itself — don't increment.
-                    pass
+                if no_year:
+                    if not first_marker_seen:
+                        for e in merged_events:
+                            e["year"] = sub
+                    current_marker = sub
                 else:
-                    current_year += 1
+                    if year_mode == "from-marker" and not first_marker_seen:
+                        # First marker declares start_year itself — don't increment.
+                        pass
+                    else:
+                        current_year += 1
                 first_marker_seen = True
                 continue
 
@@ -309,10 +401,11 @@ def merge_continuations(clean_dir, start_year, year_mode="mid"):
                 if current_event is not None:
                     merged_events.append(current_event)
                 merged_events.append({
-                    "subheading": None,
-                    "body":       body,
-                    "pages":      [page_num],
-                    "year":       current_year,
+                    "subheading":     None,
+                    "body":           body,
+                    "filename_pages": [filename_page],
+                    "model_pages":    [model_page],
+                    "year":           current_marker if no_year else current_year,
                 })
                 current_event = None
                 continue
@@ -323,16 +416,20 @@ def merge_continuations(clean_dir, start_year, year_mode="mid"):
                     if body:
                         prev = current_event.get("body") or ""
                         current_event["body"] = f"{prev}\n{body}".strip()
-                    pages = current_event.setdefault("pages", [])
-                    if page_num not in pages:
-                        pages.append(page_num)
+                    fn_pages = current_event.setdefault("filename_pages", [])
+                    if filename_page not in fn_pages:
+                        fn_pages.append(filename_page)
+                    md_pages = current_event.setdefault("model_pages", [])
+                    if model_page not in md_pages:
+                        md_pages.append(model_page)
                 else:
                     # Edge case: corpus starts mid-event
                     current_event = {
-                        "subheading": None,
-                        "body":       body,
-                        "pages":      [page_num],
-                        "year":       current_year,
+                        "subheading":     None,
+                        "body":           body,
+                        "filename_pages": [filename_page],
+                        "model_pages":    [model_page],
+                        "year":           current_marker if no_year else current_year,
                     }
                 continue
 
@@ -341,14 +438,21 @@ def merge_continuations(clean_dir, start_year, year_mode="mid"):
                 merged_events.append(current_event)
 
             current_event = {
-                "subheading": sub,
-                "body":       body,
-                "pages":      [page_num],
-                "year":       current_year,
+                "subheading":     sub,
+                "body":           body,
+                "filename_pages": [filename_page],
+                "model_pages":    [model_page],
+                "year":           current_marker if no_year else current_year,
             }
 
     if current_event is not None:
         merged_events.append(current_event)
+
+    if page_mismatches:
+        print(f"\n\u26a0\ufe0f  Page number mismatches ({len(page_mismatches)}) "
+              "\u2014 filename vs model:", file=sys.stderr)
+        for fn_pg, md_pg in sorted(page_mismatches):
+            print(f"   page_{fn_pg}.json: model reported page {md_pg}", file=sys.stderr)
 
     return merged_events
 
@@ -367,9 +471,20 @@ def main():
                         help="Directory to write cleaned page_*.json files.")
     parser.add_argument("--csv",        required=True,
                         help="Output CSV file path for merged events.")
-    parser.add_argument("--start-year", required=True, type=int,
+    parser.add_argument("--start-year", required=False, type=int, default=None,
                         help="First Hijri year covered by this work (e.g. 1166). "
-                             "Each VEKĀYİ marker encountered increments this by 1.")
+                             "Each VEKĀYİ marker encountered increments this by 1. "
+                             "Mutually exclusive with --no-year.")
+    parser.add_argument("--no-year",    action="store_true",
+                        help="Disable integer year tracking. The 'year' column will "
+                             "contain the raw year-marker subheading text instead. "
+                             "Events before the first marker are backfilled with that "
+                             "first marker text. Mutually exclusive with --start-year.")
+    parser.add_argument("--skip",       default=None,
+                        help="Optional plain-text file of PAGE:EVENT_INDEX pairs to skip "
+                             "(one per line, # for comments). Copy [skip id:] values "
+                             "from the QC report. Events at those positions bypass "
+                             "cases 2/3/4 restructuring.")
     parser.add_argument("--work",       default=None,
                         help="Work identifier for the CSV 'work' column. "
                              "Defaults to the folder name of --raw if not specified.")
@@ -380,6 +495,31 @@ def main():
                              "first marker sets the year to start_year (no increment). "
                              "In both modes, pre-marker events carry start_year.")
     args = parser.parse_args()
+
+    if args.no_year and args.start_year is not None:
+        parser.error("--no-year and --start-year are mutually exclusive.")
+    if not args.no_year and args.start_year is None:
+        parser.error("One of --start-year or --no-year is required.")
+
+    # ── Load skip list ────────────────────────────────────────────────────────
+    skip_lookup = {}  # {page_num (int): set of 1-based event indices (int)}
+    if args.skip:
+        skip_path = Path(args.skip)
+        if not skip_path.exists():
+            print(f"ERROR: --skip file not found: {skip_path}", file=sys.stderr)
+            sys.exit(1)
+        with open(skip_path, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                try:
+                    page_s, idx_s = line.split(":")
+                    skip_lookup.setdefault(int(page_s), set()).add(int(idx_s))
+                except ValueError:
+                    print(f"WARNING: Skipping malformed skip entry: {line!r}", file=sys.stderr)
+        total_skips = sum(len(v) for v in skip_lookup.values())
+        print(f"Loaded skip list: {total_skips} entr{'y' if total_skips == 1 else 'ies'} across {len(skip_lookup)} page(s)", file=sys.stderr)
 
     raw_dir   = Path(args.raw)
     work_name = args.work or raw_dir.resolve().name
@@ -418,7 +558,9 @@ def main():
             parse_errors.append({"file": jf.name, "error": err})
             continue
 
-        events, fixed = fix_events(parsed.get("events", []), normal_median)
+        filename_page_num = int(jf.stem.split("_")[1])
+        skip_indices_for_page = skip_lookup.get(filename_page_num, set())
+        events, fixed = fix_events(parsed.get("events", []), normal_median, skip_indices=skip_indices_for_page)
         if fixed:
             fix_log.append({"file": jf.name, "fixed": fixed})
 
@@ -444,6 +586,7 @@ def main():
         "case4": "Subheading longer than body and median",
         "case5": "Year marker with body text (split into two events)",
         "case6": "Year marker followed by subheading-null event (label assigned)",
+        "case7": "Arabic/Persian-script-only subheading (demoted to body)",
     }
     for case_key, label in case_labels.items():
         files = []
@@ -458,8 +601,13 @@ def main():
                 print(f"  - {x['file']}: events {x['idxs']}")
 
     # ── Phase 2: merge continuations ──────────────────────────────
-    print(f"\nMerging continuations (start year: {args.start_year}, mode: {args.year_mode})…", file=sys.stderr)
-    merged_events = merge_continuations(clean_dir, args.start_year, args.year_mode)
+    if args.no_year:
+        print(f"\nMerging continuations (no-year mode)…", file=sys.stderr)
+    else:
+        print(f"\nMerging continuations (start year: {args.start_year}, mode: {args.year_mode})…", file=sys.stderr)
+    merged_events = merge_continuations(
+        clean_dir, args.start_year, args.year_mode, no_year=args.no_year
+    )
 
     with_year    = sum(1 for e in merged_events if e.get("year"))
     without_year = sum(1 for e in merged_events if not e.get("year"))
@@ -469,18 +617,19 @@ def main():
         print(f"   ⚠️  Without year: {without_year}")
 
     # ── Phase 3: write CSV ────────────────────────────────────────
-    fieldnames = ["work", "subheading", "body", "pages", "year"]
+    fieldnames = ["work", "subheading", "body", "filename_pages", "model_pages", "year"]
 
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         for i, ev in enumerate(merged_events, start=1):
             row = {
-                "work":       work_name,
-                "subheading": ev.get("subheading") or "",
-                "body":       ev.get("body") or "",
-                "pages":      ",".join(map(str, ev.get("pages", []))),
-                "year":       ev.get("year") or "",
+                "work":           work_name,
+                "subheading":     ev.get("subheading") or "",
+                "body":           ev.get("body") or "",
+                "filename_pages": ",".join(map(str, ev.get("filename_pages", []))),
+                "model_pages":    ",".join(str(p) for p in ev.get("model_pages", []) if p is not None),
+                "year":           ev.get("year") or "",
             }
             writer.writerow(row)
 

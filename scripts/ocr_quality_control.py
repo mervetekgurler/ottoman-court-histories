@@ -52,6 +52,11 @@ MS_PAGE_PATTERNS = [
 
 # Matches body that starts with a lowercase letter, optionally preceded by
 # one or two leading punctuation/diacritic chars (e.g. ʻ, ', ")
+# Arabic/Persian script subheading detector — mirrors post_process.py logic.
+ARABIC_SCRIPT_ONLY_PATTERN = re.compile(
+    r'^[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\s\W]+$'
+)
+
 LOWERCASE_BODY_PATTERN = re.compile(r"^[\'\'\"\ʻ\u02BB\u02BC]?\s*[a-zğüşıöçâîûêäëöü]")
 
 # Arabic/Ottoman definite article prefix — bodies starting with these are not
@@ -103,6 +108,16 @@ def is_uppercase_title(s):
         return False
     return sum(1 for c in letters if c.isupper()) / len(letters) >= 0.80
 
+def is_arabic_script_only(s):
+    """Return True if s has at least one Arabic-script char and no Latin letters."""
+    if not s:
+        return False
+    has_arabic = bool(re.search(r'[\u0600-\u06FF]', s))
+    has_latin  = bool(re.search(
+        r'[A-Za-z\u011F\u00FC\u015F\u0131\u00F6\u00E7\u00E2\u00EE\u00FB\u011E\u00DC\u015E\u0130\u00D6\u00C7\u00C2\u00CE\u00DB]', s))
+    return has_arabic and not has_latin
+
+
 def iqr_bounds(nums):
     if len(nums) < 4:
         return None
@@ -133,6 +148,31 @@ def check_page_coverage(pdf_path, json_files):
         results["missing_pages"] = sorted(expected - existing)
 
     return results
+
+
+# ─── Check 1b: Page number mismatches ───────────────────────────────────────────
+
+def check_page_number_mismatches(json_files):
+    """Compare the page number embedded in each filename (page_N.json)
+    against the page number the OCR model reported inside the JSON.
+    Mismatches suggest the model lost track of which page it was processing.
+    """
+    mismatches = []
+    for jf in json_files:
+        filename_page = int(re.search(r'page_(\d+)', jf.name).group(1))
+        with open(jf, 'r', encoding='utf-8') as f:
+            wrapper = json.load(f)
+        parsed, err = parse_raw_response(wrapper.get('raw_response'))
+        if err:
+            continue
+        model_page = parsed.get('page')
+        if model_page is not None and model_page != filename_page:
+            mismatches.append({
+                "file":          jf.name,
+                "filename_page": filename_page,
+                "model_page":    model_page,
+            })
+    return mismatches
 
 
 # ─── Check 2: Null responses ──────────────────────────────────────────────────
@@ -189,6 +229,32 @@ def check_schema(json_files):
         "invalid_events_list": invalid_events_list,
         "files_with_issues":   files_with_issues,
     }
+
+
+# ─── Check 3b: Arabic/Persian-script-only subheadings ──────────────────────────
+
+def check_arabic_script_subheadings(json_files):
+    """Flag events whose subheading consists entirely of Arabic/Persian script.
+    These are almost always inline Quranic or literary quotes that the model
+    misidentified as section headings.
+    """
+    flagged = []
+    for jf in json_files:
+        with open(jf, 'r', encoding='utf-8') as f:
+            wrapper = json.load(f)
+        parsed, err = parse_raw_response(wrapper.get('raw_response'))
+        if err:
+            continue
+        hits = []
+        for idx, ev in enumerate(parsed.get('events', []), start=1):
+            if not isinstance(ev, dict):
+                continue
+            sub = ev.get('subheading') or ''
+            if is_arabic_script_only(sub):
+                hits.append({'event_index': idx, 'subheading': sub})
+        if hits:
+            flagged.append({'file': jf.name, 'hits': hits})
+    return flagged
 
 
 # ─── Check 4: Consecutive null subheadings ───────────────────────────────────
@@ -659,6 +725,19 @@ def render_report(args, json_files, results):
                 w(f"      - {f}")
     w("")
 
+    # ── 3b. Page number mismatches ─────────────────────────────
+    w("3b. PAGE NUMBER MISMATCHES  (filename vs model-reported)")
+    w(SEP2)
+    pm = results["page_mismatches"]
+    if not pm:
+        w("  \u2705  All model-reported page numbers match their filenames.")
+    else:
+        w(f"  \u26a0\ufe0f   {len(pm)} mismatch(es) found:")
+        for m in sorted(pm, key=lambda x: x["filename_page"]):
+            w(f"      {m['file']}  "
+              f"filename={m['filename_page']} / model reported={m['model_page']}")
+    w("")
+
     # ── 4. Consecutive null subheadings ──────────────────────────
     w("4. CONSECUTIVE NULL SUBHEADINGS")
     w(SEP2)
@@ -732,6 +811,22 @@ def render_report(args, json_files, results):
                 sub_preview = (h["subheading"][:80] + "…") if len(h["subheading"]) > 80 else h["subheading"]
                 w(f"        Event {h['event_index']}: {sub_preview!r}")
                 w(f"          Reason(s): {', '.join(h['reasons'])}")
+    w("")
+
+    # ── 6b. Arabic/Persian-script-only subheadings ─────────────
+    w("6b. ARABIC/PERSIAN-SCRIPT SUBHEADINGS  (likely misidentified inline quotes)")
+    w(SEP2)
+    arab = results["arabic_script_subs"]
+    if not arab:
+        w("  \u2705  No Arabic/Persian-script-only subheadings found.")
+    else:
+        total_hits = sum(len(r['hits']) for r in arab)
+        w(f"  \u26a0\ufe0f   {total_hits} hit(s) across {len(arab)} file(s):")
+        for r in sorted(arab, key=page_num_key):
+            w(f"      {r['file']}  ({len(r['hits'])} hit(s))")
+            for h in r['hits']:
+                preview = (h['subheading'][:80] + '\u2026') if len(h['subheading']) > 80 else h['subheading']
+                w(f"        Event {h['event_index']}: {preview!r}")
     w("")
 
     # ── 7. Lowercase body starts ──────────────────────────────────
@@ -895,6 +990,10 @@ def render_report(args, json_files, results):
         label = "subheading > body (VERY LONG)" if s.get("very_long") else "subheading > body"
         add(s["file"], label, pts=pts)
 
+    # arabic script subheadings — 1 pt per event, strong signal
+    for r in results["arabic_script_subs"]:
+        add(r["file"], f"{len(r['hits'])} Arabic/Persian-script subheading(s)", pts=len(r["hits"]))
+
     # suspect subheadings — strong structural signal, 2 pts per file
     for r in results["suspect_subheadings"]:
         add(r["file"], f"{len(r['hits'])} suspect subheading(s)", pts=2)
@@ -992,8 +1091,10 @@ def main():
 
     results = {
         "coverage":            coverage,
+        "page_mismatches":     check_page_number_mismatches(json_files),
         "null_responses":      check_null_responses(json_files),
         "schema":              check_schema(json_files),
+        "arabic_script_subs":  check_arabic_script_subheadings(json_files),
         "consecutive_nulls":   check_consecutive_nulls(json_files),
         "suspect_subheadings": check_suspect_subheadings(json_files),
         "lowercase_body":      check_lowercase_body_starts(json_files),
