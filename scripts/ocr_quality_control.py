@@ -112,14 +112,13 @@ def is_uppercase_title(s):
     return sum(1 for c in letters if c.isupper()) / len(letters) >= 0.80
 
 def is_arabic_script_only(s):
-    """Return True if s has at least one Arabic-script char and no Latin letters."""
     if not s:
         return False
-    has_arabic = bool(re.search(r'[\u0600-\u06FF]', s))
-    has_latin  = bool(re.search(
-        r'[A-Za-z\u011F\u00FC\u015F\u0131\u00F6\u00E7\u00E2\u00EE\u00FB\u011E\u00DC\u015E\u0130\u00D6\u00C7\u00C2\u00CE\u00DB]', s))
+    # Strip leading manuscript page markers like [28b], [M1 5] etc.
+    stripped = re.sub(r'^\[[^\]]*\]\s*', '', s)
+    has_arabic = bool(re.search(r'[\u0600-\u06FF]', stripped))
+    has_latin  = bool(re.search(r'[A-Za-z\u011F\u00FC\u015F\u0131\u00F6\u00E7\u00E2\u00EE\u00FB\u011E\u00DC\u015E\u0130\u00D6\u00C7\u00C2\u00CE\u00DB]', stripped))
     return has_arabic and not has_latin
-
 
 def iqr_bounds(nums):
     if len(nums) < 4:

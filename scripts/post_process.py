@@ -63,6 +63,15 @@ Fixes applied (per-page pass):
         Runs before the note-exempt bypass so Arabic-script subheadings are
         always demoted even when a subheading_note is present.
 
+    Case 8 — body starts with a lowercase letter (mid-sentence continuation):
+        The event is a false split — the body continues a sentence from the
+        preceding event. Same restructure as cases 2/3/4: subheading moved
+        to front of body, subheading set to null so the merge pass folds it
+        into the previous event.
+        Exceptions: bodies starting with el-/ez-/be- prefixes are genuine
+        sentence starts and are not demoted. Skip-list entries and
+        note-bearing events are also exempt.
+
     Case 6 — clean year marker immediately followed by a subheading-null event:
         The following event's subheading is set to "[introduction to year_title_lowercased]".
         This mirrors the Case 5 output format for the case where the model correctly
@@ -101,6 +110,14 @@ SUSPECT_PATTERNS = [
 # genuine lowercase starts and should not be flagged.
 # expanded to include ez- and be- like ez-Kadim or be-Hikmet
 EL_PREFIX_PATTERN = re.compile(r"^(e[lz]|be)[-\u2010\u2011]", re.IGNORECASE)
+
+# Lowercase body start — indicates the body continues mid-sentence.
+# Character class contains ONLY lowercase Ottoman/Latin letters.
+LOWERCASE_BODY_PATTERN = re.compile(
+    r"^[\u0027\u2018\u2019\u201C\u02BB\u02BC]?\s*"
+    r"[a-z\u011F\u00FC\u015F\u0131\u00F6\u00E7"
+    r"\u00E2\u00EE\u00FB\u017C\u017E\u015B\u0144\u00F3\u0107]"
+)
 
 # Volume/section title markers inserted editorially by the OCR model,
 # e.g. "[METİN CİLD-İ SÂNÎ]", "[METİN CİLD-İ SÂLİS]".
@@ -170,14 +187,12 @@ def is_uppercase_title(s):
 
 
 def is_arabic_script_only(s):
-    """Return True if s contains at least one Arabic-script char and no
-    Latin or Ottoman-Latin letters. Detects inline Quranic/Persian quotes
-    misidentified as subheadings.
-    """
     if not s:
         return False
-    has_arabic = bool(re.search(r'[\u0600-\u06FF]', s))
-    has_latin  = bool(re.search(r'[A-Za-z\u011F\u00FC\u015F\u0131\u00F6\u00E7\u00E2\u00EE\u00FB\u011E\u00DC\u015E\u0130\u00D6\u00C7\u00C2\u00CE\u00DB]', s))
+    # Strip leading manuscript page markers like [28b], [M1 5] etc.
+    stripped = re.sub(r'^\[[^\]]*\]\s*', '', s)
+    has_arabic = bool(re.search(r'[\u0600-\u06FF]', stripped))
+    has_latin  = bool(re.search(r'[A-Za-z\u011F\u00FC\u015F\u0131\u00F6\u00E7\u00E2\u00EE\u00FB\u011E\u00DC\u015E\u0130\u00D6\u00C7\u00C2\u00CE\u00DB]', stripped))
     return has_arabic and not has_latin
 
 
@@ -293,7 +308,10 @@ def fix_events(events, normal_subheading_median, skip_indices=None):
             continue
 
         # ── Skip-list / note-exempt: bypass restructuring ─────────────
-        if (skip_indices and idx in skip_indices) or note:
+        # Note presence exempts from case 3 (null body) and case 4 (long sub)
+        # but NOT from case 2 (suspect keyword) — those should always fire.
+        is_suspect = bool(sub) and any(pat.search(sub) for pat in SUSPECT_PATTERNS)
+        if not is_suspect and ((skip_indices and idx in skip_indices) or note):
             cleaned.append(ev)
             continue
 
@@ -316,6 +334,28 @@ def fix_events(events, normal_subheading_median, skip_indices=None):
             fix_log.append((case, idx))
 
         cleaned.append(ev)
+
+    # ── Case 8: lowercase body start (mid-sentence continuation) ────────
+    # Second pass over cleaned so it sees the final subheading/body state
+    # after cases 2/3/4/7 have already fired.
+    for i, ev in enumerate(cleaned):
+        if not isinstance(ev, dict):
+            continue
+        sub  = ev.get("subheading") or ""
+        body = ev.get("body") or ""
+        if not sub or not body:
+            continue
+        if is_year_marker_sub(sub):
+            continue
+        if skip_indices and (i + 1) in skip_indices:
+            continue
+        if ev.get("subheading_note"):
+            continue
+        if (LOWERCASE_BODY_PATTERN.match(body)
+                and not EL_PREFIX_PATTERN.match(body)):
+            ev["body"]       = f"{sub}\n\n{body}".strip()
+            ev["subheading"] = None
+            fix_log.append(("case8", i + 1))
 
     # ── Case 6: year marker immediately followed by a null-subheading event ──
     # If the model correctly emitted {subheading: YEAR_TITLE, body: null} but
@@ -627,6 +667,7 @@ def main():
         "case5": "Year marker with body text (split into two events)",
         "case6": "Year marker followed by subheading-null event (label assigned)",
         "case7": "Arabic/Persian-script-only subheading (demoted to body)",
+        "case8": "Lowercase body start (mid-sentence continuation, demoted to body)",
     }
     for case_key, label in case_labels.items():
         files = []
