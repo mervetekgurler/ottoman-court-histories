@@ -423,8 +423,6 @@ def merge_continuations(clean_dir, start_year=None, year_mode="mid", no_year=Fal
     current_marker    = None         # raw marker text (no-year mode)
     first_marker_seen = False
 
-    page_mismatches = []  # [(filename_page, model_page)]
-
     for pf in page_files:
         with open(pf, "r", encoding="utf-8") as f:
             page = json.load(f)
@@ -517,12 +515,6 @@ def merge_continuations(clean_dir, start_year=None, year_mode="mid", no_year=Fal
     if current_event is not None:
         merged_events.append(current_event)
 
-    if page_mismatches:
-        print(f"\n\u26a0\ufe0f  Page number mismatches ({len(page_mismatches)}) "
-              "\u2014 filename vs model:", file=sys.stderr)
-        for fn_pg, md_pg in sorted(page_mismatches):
-            print(f"   page_{fn_pg}.json: model reported page {md_pg}", file=sys.stderr)
-
     return merged_events
 
 
@@ -566,7 +558,22 @@ def main():
                              "'from-marker': corpus has intro material before the first marker; "
                              "first marker sets the year to start_year (no increment). "
                              "In both modes, pre-marker events carry start_year.")
+    parser.add_argument("--year-pattern", default=None,
+                        help="Optional regex to replace the default VEKĀYİ year marker "
+                             "pattern. When provided, this regex fully replaces the "
+                             "built-in pattern for all year marker detection. "
+                             "Example: --year-pattern '12\\\\d{2}' to match 1200-1299.")
     args = parser.parse_args()
+
+    # ── Override year pattern if requested ────────────────────────────────────
+    if args.year_pattern:
+        global VEKAYI_PATTERN
+        try:
+            VEKAYI_PATTERN = re.compile(args.year_pattern, re.IGNORECASE)
+            print(f"Using custom year pattern: {args.year_pattern!r}", file=sys.stderr)
+        except re.error as e:
+            print(f"ERROR: Invalid --year-pattern regex: {e}", file=sys.stderr)
+            sys.exit(1)
 
     if args.no_year and args.start_year is not None:
         parser.error("--no-year and --start-year are mutually exclusive.")

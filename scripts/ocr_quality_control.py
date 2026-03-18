@@ -8,6 +8,7 @@ Usage:
     python ocr_quality_control.py --pdf path/to/doc.pdf --json path/to/output_dir/
     python ocr_quality_control.py --pdf path/to/doc.pdf --json path/to/output_dir/ --expected-years 6
     python ocr_quality_control.py --pdf path/to/doc.pdf --json path/to/output_dir/ --output report.txt
+    python ocr_quality_control.py --pdf path/to/doc.pdf --json path/to/output_dir/ --expected-years 6 --year-pattern "12\\d{2}"
 """
 
 import os
@@ -22,6 +23,7 @@ from pypdf import PdfReader
 
 # ─── Patterns ─────────────────────────────────────────────────────────────────
 
+# Default year marker pattern. Can be replaced at runtime via --year-pattern.
 YEAR_PATTERN = re.compile(r"V[EAÂĀ][KĶ][AÂĀ]Y[İI]", re.IGNORECASE)
 SENE_PATTERN = re.compile(r" sene", re.IGNORECASE)
 
@@ -86,6 +88,106 @@ def parse_raw_response(raw):
         return json.loads(cleaned), None
     except json.JSONDecodeError as e:
         return None, str(e)
+
+
+def diagnose_parse_error(raw):
+    """Inspect a raw_response string that failed JSON parsing and return
+    a (cause, fix) tuple describing the problem and how to fix it.
+    """
+    if raw is None:
+        return "raw_response is None", "Re-run OCR for this page."
+
+    cleaned = raw.strip()
+
+    # Check for fence issues
+    has_open_fence  = cleaned.startswith("```")
+
+    # Check for fence glued to last } without newline: }``` — check this first
+    # because it also has no proper closing fence on its own line.
+    # Match only when } or ] appears at end of a line immediately before ```
+    if has_open_fence and re.search(r'[}\]][ \t]*```', cleaned):
+        return (
+            "Closing ``` fence is on the same line as the last JSON character (missing newline).",
+            r"Insert a newline before the closing ```: change }``` to }\n```"
+        )
+
+    has_close_fence = any(line.strip().startswith("```") for line in cleaned.splitlines()[1:])
+
+    if has_open_fence and not has_close_fence:
+        return (
+            "Opening ``` fence present but no closing fence found.",
+            "Add a newline + ``` at the end of raw_response."
+        )
+
+    # Try stripping fences and parsing to get a JSON-level error
+    if has_open_fence:
+        lines = cleaned.splitlines()
+        lines = lines[1:]  # remove opening fence
+        lines = [l for l in lines if not l.strip().startswith("```")]  # remove closing
+        inner = "\n".join(lines).strip()
+    else:
+        inner = cleaned
+
+    try:
+        json.loads(inner)
+        return (
+            "Unknown parse error (JSON is valid after fence stripping — check fence format).",
+            "Inspect the raw_response manually."
+        )
+    except json.JSONDecodeError as e:
+        # Escape all control characters for display so they are visible
+        def escape_ctrl(s):
+            return ''.join(
+                f'\\x{ord(c):02x}' if (ord(c) < 0x20 or ord(c) == 0x7f) else c
+                for c in s
+            )
+
+        snippet_raw = inner[max(0, e.pos - 60):e.pos + 40]
+        snippet = escape_ctrl(snippet_raw)
+
+        if "Invalid control character" in e.msg and e.pos < len(inner):
+            char = inner[e.pos]
+            char_hex = f'\\x{ord(char):02x}'
+            # Find how far back into an open string we are (to name it)
+            before = inner[max(0, e.pos - 200):e.pos]
+            # Count unmatched quotes to determine if we are inside a string
+            in_string = before.count('"') % 2 == 1
+            location = "inside a JSON string value" if in_string else "in JSON structure"
+            cause = (
+                f"Unescaped control character {char_hex} (decimal {ord(char)}) "
+                f"at position {e.pos}, {location}. "
+                f"Near: ...{snippet}..."
+            )
+            names = {0x0a: "newline (LF)", 0x0d: "carriage return (CR)",
+                     0x09: "tab", 0x00: "null byte"}
+            char_name = names.get(ord(char), f"control char {char_hex}")
+
+            # Check for over-escaped closing quote: if the two chars just before
+            # the control character are backslash + quote (\"), the string was
+            # never closed.  \" is an escaped quote (literal ") inside the string,
+            # not a string terminator.  In the outer JSON file this shows up as
+            # \\\" (three chars) — one backslash too many.
+            two_before = inner[e.pos - 2:e.pos] if e.pos >= 2 else ""
+            if two_before == '\\"':
+                fix = (
+                    'Too many backslashes before the closing quote: `\\"` is an '
+                    'escaped quote (keeps the string open) rather than a string '
+                    'terminator, so the string is never closed before the newline. '
+                    'In the outer JSON file, remove the extra backslash — '
+                    'change `\\\\\\"` to `\\"` — so the string closes properly.'
+                )
+            else:
+                fix = (
+                    f"A literal {char_name} appears inside a JSON string — "
+                    f"it must be escaped. Replace the literal character with its "
+                    f"JSON escape sequence (e.g. a real newline → \\n, "
+                    f"a real tab → \\t, a CR → \\r)."
+                )
+        else:
+            cause = f"JSON parse error at position {e.pos}: {e.msg}. Near: ...{snippet}..."
+            fix = "Fix the malformed JSON — check for unescaped quotes, trailing commas, or truncated output."
+
+        return cause, fix
 
 
 def load_json_files(json_dir):
@@ -209,7 +311,8 @@ def check_schema(json_files):
 
         parsed, err = parse_raw_response(raw)
         if err:
-            not_json.append(jf.name)
+            cause, fix = diagnose_parse_error(raw)
+            not_json.append({"file": jf.name, "cause": cause, "fix": fix})
             continue
 
         if "page" not in parsed:
@@ -711,8 +814,10 @@ def render_report(args, json_files, results):
     else:
         if sc["not_json"]:
             w(f"  ❌  Not valid JSON ({len(sc['not_json'])} file(s)):")
-            for f in sorted(sc["not_json"], key=fname_key):
-                w(f"      - {f}")
+            for item in sorted(sc["not_json"], key=lambda x: fname_key(x["file"])):
+                w(f"      - {item['file']}")
+                w(f"          Cause: {item['cause']}")
+                w(f"          Fix:   {item['fix']}")
         if sc["missing_page"]:
             w(f"  ❌  Missing 'page' field ({len(sc['missing_page'])} file(s)):")
             for f in sorted(sc["missing_page"], key=fname_key):
@@ -1018,7 +1123,10 @@ def render_report(args, json_files, results):
         add(item["file"], "year marker has body text", pts=10)
 
     # schema issues — requires manual intervention
-    for key in ("not_json", "missing_page", "invalid_events_list", "files_with_issues"):
+    # not_json entries are dicts {file, cause, fix}; others are plain filenames
+    for item in results["schema"]["not_json"]:
+        add(item["file"], f"schema: not valid JSON — {item['cause'][:60]}", pts=5)
+    for key in ("missing_page", "invalid_events_list", "files_with_issues"):
         for fname in results["schema"][key]:
             add(fname, f"schema: {key.replace('_', ' ')}", pts=10)
 
@@ -1065,9 +1173,24 @@ def main():
                         help="Expected number of VEKĀYİ year markers. "
                              "If omitted, year-pattern check is skipped and all "
                              "subheading-only events are listed instead.")
+    parser.add_argument("--year-pattern",  default=None,
+                        help="Optional regex to replace the default VEKĀYİ year marker "
+                             "pattern. When provided, this regex fully replaces the "
+                             "built-in pattern for all year marker detection. "
+                             "Example: --year-pattern '12\\\\d{2}' to match 1200-1299.")
     parser.add_argument("--output",         default=None,
                         help="Write report to this file instead of stdout.")
     args = parser.parse_args()
+
+    # ── Override year pattern if requested ────────────────────────
+    if args.year_pattern:
+        global YEAR_PATTERN
+        try:
+            YEAR_PATTERN = re.compile(args.year_pattern, re.IGNORECASE)
+            print(f"Using custom year pattern: {args.year_pattern!r}", file=sys.stderr)
+        except re.error as e:
+            print(f"ERROR: Invalid --year-pattern regex: {e}", file=sys.stderr)
+            sys.exit(1)
 
     # ── Validate inputs ──────────────────────────────────────────
     pdf_path = Path(args.pdf)
