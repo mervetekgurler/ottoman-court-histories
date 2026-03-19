@@ -391,12 +391,10 @@ def check_year_markers(json_files, expected_count):
     Find events matching the VEKĀYİ year pattern (subheading only, no body).
     Compares found count against expected_count.
 
-    Additionally looks for VEKĀYİ-pattern events that mistakenly have body text.
-    In this case, it also checks that more than 80% of the subheading is uppercase,
-    or that the subheading contains the substring " sene" (case-insensitive),
-    to avoid false positives from lowercase subheadings that happen to contain the substring "vekāyı".
-
-    80% or more uppercase is to account for apostrophes and dashes which are not uppercase letters.
+    Year marker detection requires VEKAYI pattern AND either ≥80% uppercase letters
+    or the substring " sene" (case-insensitive), to avoid false positives from
+    subheadings that happen to contain the word "vekāyı" in a non-title context.
+    Also reports VEKĀYİ-pattern events that mistakenly have body text.
     """
     found = []
     year_with_body = []
@@ -414,7 +412,7 @@ def check_year_markers(json_files, expected_count):
             sub  = ev.get("subheading") or ""
             body = ev.get("body")
             body_empty = body is None or body in ("null", "")
-            if YEAR_PATTERN.search(sub):
+            if YEAR_PATTERN.search(sub) and (SENE_PATTERN.search(sub) or is_uppercase_title(sub)):
                 if body_empty:
                     found.append({"file": jf.name, "page": parsed.get("page"), "subheading": sub})
                 elif is_uppercase_title(sub) or SENE_PATTERN.search(sub):
@@ -450,7 +448,7 @@ def check_subheading_only_events(json_files):
             sub  = ev.get("subheading") or ""
             body = ev.get("body")
             body_empty = body is None or body in ("null", "")
-            if YEAR_PATTERN.search(sub):
+            if YEAR_PATTERN.search(sub) and (SENE_PATTERN.search(sub) or is_uppercase_title(sub)):
                 if body_empty:
                     year_type.append({"file": jf.name, "page": parsed.get("page"), "subheading": sub})
                 elif is_uppercase_title(sub) or SENE_PATTERN.search(sub):
@@ -585,7 +583,7 @@ def check_subheading_distributions(json_files):
         if err:
             continue
 
-        for ev in parsed.get("events", []):
+        for idx, ev in enumerate(parsed.get("events", []), start=1):
             if not isinstance(ev, dict):
                 continue
             sub = ev.get("subheading")
@@ -595,10 +593,13 @@ def check_subheading_distributions(json_files):
             body_empty = body is None or body in ("null", "")
             sub_len  = len(sub)
             body_len = len(body or "")
-            is_year  = bool(YEAR_PATTERN.search(sub)) and body_empty
+            is_year  = (bool(YEAR_PATTERN.search(sub))
+                        and (SENE_PATTERN.search(sub) or is_uppercase_title(sub))
+                        and body_empty)
 
             all_subs.append({
                 "file":         jf.name,
+                "event_index":  idx,
                 "subheading":   sub,
                 "sub_len":      sub_len,
                 "body_len":     body_len,
@@ -758,6 +759,11 @@ def render_report(args, json_files, results):
     def page_num_key(item):
         m = re.search(r"page_(\d+)\.json", item["file"])
         return int(m.group(1)) if m else 0
+
+    def skip_id(file, event_index):
+        m = re.search(r"page_(\d+)\.json", file)
+        page = m.group(1) if m else "?"
+        return f"{page}:{event_index}"
     
     def fname_key(filename):
         m = re.search(r"page_(\d+)\.json", filename)
@@ -916,7 +922,7 @@ def render_report(args, json_files, results):
             w(f"      {r['file']}  ({len(r['hits'])} hit(s))")
             for h in r["hits"]:
                 sub_preview = (h["subheading"][:80] + "…") if len(h["subheading"]) > 80 else h["subheading"]
-                w(f"        Event {h['event_index']}: {sub_preview!r}")
+                w(f"        Event {h['event_index']}  [skip id: {skip_id(r['file'], h['event_index'])}]: {sub_preview!r}")
                 w(f"          Reason(s): {', '.join(h['reasons'])}")
     w("")
 
@@ -933,7 +939,7 @@ def render_report(args, json_files, results):
             w(f"      {r['file']}  ({len(r['hits'])} hit(s))")
             for h in r['hits']:
                 preview = (h['subheading'][:80] + '\u2026') if len(h['subheading']) > 80 else h['subheading']
-                w(f"        Event {h['event_index']}: {preview!r}")
+                w(f"        Event {h['event_index']}  [skip id: {skip_id(r['file'], h['event_index'])}]: {preview!r}")
     w("")
 
     # ── 7. Lowercase body starts ──────────────────────────────────
@@ -949,7 +955,7 @@ def render_report(args, json_files, results):
             w(f"      {r['file']}  ({len(r['hits'])} hit(s))")
             for h in r["hits"]:
                 sub_label = f"sub: {h['subheading']!r}" if h["subheading"] else "no subheading"
-                w(f"        Event {h['event_index']}  ({sub_label})")
+                w(f"        Event {h['event_index']}  [skip id: {skip_id(r['file'], h['event_index'])}]  ({sub_label})")
                 w(f"          Body starts: {h['body_start']!r}")
     w("")
 
@@ -992,7 +998,7 @@ def render_report(args, json_files, results):
         for s in sorted(dist["null_body"], key=page_num_key):
             flag = "  🔴 VERY LONG" if s.get("very_long") else ""
             preview = (s["subheading"][:80] + "…") if len(s["subheading"]) > 80 else s["subheading"]
-            w(f"      {s['file']}  | sub_len: {s['sub_len']}{flag}")
+            w(f"      {s['file']}  [skip id: {skip_id(s['file'], s['event_index'])}]  | sub_len: {s['sub_len']}{flag}")
             w(f"        {preview!r}")
 
     if dist["longer_than_body"]:
@@ -1001,7 +1007,7 @@ def render_report(args, json_files, results):
         for s in sorted(dist["longer_than_body"], key=page_num_key):
             flag = "  🔴 VERY LONG" if s.get("very_long") else ""
             preview = (s["subheading"][:80] + "…") if len(s["subheading"]) > 80 else s["subheading"]
-            w(f"      {s['file']}  | sub_len: {s['sub_len']} > body_len: {s['body_len']}{flag}")
+            w(f"      {s['file']}  [skip id: {skip_id(s['file'], s['event_index'])}]  | sub_len: {s['sub_len']} > body_len: {s['body_len']}{flag}")
             w(f"        {preview!r}")
     w("")
 

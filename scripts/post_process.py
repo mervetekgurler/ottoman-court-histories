@@ -13,7 +13,7 @@ Usage:
     # No-year mode: use when year markers repeat or are ambiguous.
     python post_process.py --raw ... --out ... --csv ... --no-year
 
-    # Skip-list: prevent specific events from being restructured by cases 2/3/4.
+    # Skip-list: prevent specific events from being restructured by any of cases 2/3/4.
     # Copy [skip id: PAGE:INDEX] values from the QC report into a plain text file.
     # Lines starting with # are comments. Example:
     #   285:2
@@ -308,10 +308,11 @@ def fix_events(events, normal_subheading_median, skip_indices=None):
             continue
 
         # ── Skip-list / note-exempt: bypass restructuring ─────────────
-        # Note presence exempts from case 3 (null body) and case 4 (long sub)
-        # but NOT from case 2 (suspect keyword) — those should always fire.
+        # Skip-list protects from all of cases 2/3/4.
+        # Note presence exempts from cases 3/4 but NOT case 2 (suspect keyword).
         is_suspect = bool(sub) and any(pat.search(sub) for pat in SUSPECT_PATTERNS)
-        if not is_suspect and ((skip_indices and idx in skip_indices) or note):
+        skip_listed = bool(skip_indices and idx in skip_indices)
+        if skip_listed or (note and not is_suspect):
             cleaned.append(ev)
             continue
 
@@ -418,6 +419,7 @@ def merge_continuations(clean_dir, start_year=None, year_mode="mid", no_year=Fal
     )
 
     merged_events     = []
+    page_mismatches   = []
     current_event     = None
     current_year      = start_year   # integer (normal mode); None in no-year mode
     current_marker    = None         # raw marker text (no-year mode)
